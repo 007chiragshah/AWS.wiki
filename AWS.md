@@ -51,5 +51,119 @@
    - PaaS services include application design, development, and hosting.
    - Examples: Microsoft Azure, Heroku, Google App Engine, Oracle Cloud Platform, IBM Cloud Foundry, AWS Lambda, etc.
 
+***
+## Deployment model of cloud
+- Basically, there are 3 types of clouds:
+  1. Public Cloud
+  2. Private Cloud
+  3. Hybrid Cloud
+
+1. Public Cloud:
+- We can access it over the cloud and we can access all the resources. 
+- The cloud is publically available for all.
+
+2. Private Cloud:
+- Private cloud provides the service either over the Internet or a private internal network and only to select users instead of the general public.
+
+3. Hybrid Cloud:
+- It is the combination of Public and private clouds. So some companies have their own data center and also use the public cloud like AWS.
+
+***
+## AWS Pricing
+- AWS has 3 pricing fundamental models:
+  1. Compute - This means how much CPU and RAM we are using.   +
+  2. Storage - This means how much HDD we are using for storage.   +
+  3. Data Transfer (Download and upload from outside) - This means how much data we have transferred outside from the AWS network
+
+- Take note that AWS will not charge if you are transferring files within the network.
+
+***
+## AWS Global Infrastructure
+### Region
+- We can get the details for the region from - https://aws.amazon.com/about-aws/global-infrastructure/
+- Region will cover the availability zones. one region can have min 2 availability zones and max 6 availability zones.
+- Regions are physically available and we can see from the map where regions are available and at which place regions will come soon.
+- So one availability zones contains the multiple data-center and one region contains multiple availability zones.
+- By default when AWS creates any region it will try to make 3 availability zone.
+
+- We required regions at different places because of below reasons:
+  - Data processing faster due to more regions. For example, if I am making a request from India and regions are not available in India then it will take 
+    time compared to regions that are available in India.
+  - Some governments are not allowed confidential data to be shared outside the country so they saved it within the country's region this is one of the 
+    reasons too.
+  - Disaster recovery. For example, if we are saving data in the Mumbai region and keeping one replica in another region so whenever something unexpected 
+    happens in one region then our data will be safe in another region.
+  - All the Regions are connected to each other through the ocean wire So the transfer speed is around 100mbps between the regions.
+  - Every region has its own code like the Mumbai region has its code as 'ap-south-1'.
+  - AWS has around 200 services but It's not necessary that each region has all the AWS services.
+
+### Availability Zones
+- one Availability zone contains multiple data centers and by default 1 region contains 3 availability zone, min 2 and max 6 availability zones.
+- The distance between the two availability zone is around 100km.
+- Now why we have created multiple availability zones and the simple word answer is that they are working as redundancy for each other if anything 
+  unexpected happens at one zone then there are other 2 zones that will be available so our application will reachable.
+- Each availability zone is connected to a different network, and a different power supply.
+- Data transfer between these availability zones is very fast and in encrypted forms.
+- Each availability zone has its own code.
+
+### Local Zones
+- AWS Local Zones are a type of infrastructure deployment that places compute, storage, database, and other select AWS services close to a large 
+  population and industrial centers.
+- As of Now we have discussed regions and availability zone, now for making this we need to select in which city we need to deploy or install our servers 
+  in that case, local zones come into the picture.
+- The reason local zones come into the picture is as it is providing single-digit latency means requested data will come within 10mSec.
+- We can check the service availability in the local zone on the below link - 
+  https://aws.amazon.com/about-aws/global-infrastructure/localzones/features/?nc=sn&loc=2
+- So if you want single-digit latency then you need to choose the local zone which is nearest to you.
+
+***
+## EC2 Instance Creation in AWS
+- This is the most important and widely used service.
+- EC2 stands for Elastic Compute Cloud.
+- With EC2 service we can create our Machine with the required resources.
+- So to create any machine we can select the below things:
+  1. Need to select the type of OS.
+  2. Compute Power.
+  3. How much RAM do we need.
+  4. How much Storage do we need.
+  5. We can select the uploading and downloading speed of the network.
+  6. We can set the firewall rules on our machine like we can restrict some IPs.
+  7. We can set the bootstrap script means whenever the machine is start that script will start getting executing.
+  
+- So to create the first EC2 instance follow the below steps:
+  1. Create an account in AWS if you already have then login to AWS
+  2. search the EC2 and click on that service.
+  3. As of now no instance is running so click on the launch instance
+  4. Then select the OS, Compute power, RAM, and Storage, create the key pair for secure login, and Keep the network setting and the security setting as 
+     it is.
+  5. Click on the launch instance and your instance will be created.
+
+### Access of instance 
+
+1. From Windows 10 or above versions
+- Open CMD
+- Go to the path where the private key is downloaded
+- Run the command: ssh -i pvt_key host@hostIP
+- By running this you will be login to that instance.
+- Now you can run the below commands to verify that it is the same instance you've created.
+  - cat /etc/os-release    -- To check the OS and its details
+  - free -m      -- To check the memory
+  - df -h      -- To check the storage of root
+  - ip a       -- To check the private IP
+
+2. From Windows which has a lower version than 10
+- Open the app called GitBash
+- Go to the path where key is stored.
+- Perform the same steps as above from 3 to last.
+
+3. Connect direct from AWS on the browser
+- Simply go to the path EC2 > Instance > Instance_ID > Connect to Instance
+- Then verify the username in the username field and click on the connect.
+- It will launch the terminal on the browser and you can easily access it.
+
+Important Note:  When we create the instance it will by default select the availability zone for example, for the Mumbai region default availability zone 
+                 is ap-south-1b. So what to note is the default zone for each instance is different for my instance it is ap-south-1b and for someone 
+                 else instance it will be ap-south-1a and might for others it will be ap-south-1c so this way AWS manages the default availability zones 
+                 because if it is same for all then there will be more load on single zone compare to other two.
 
 

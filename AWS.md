@@ -166,4 +166,141 @@ Important Note:  When we create the instance it will by default select the avail
                  else instance it will be ap-south-1a and might for others it will be ap-south-1c so this way AWS manages the default availability zones 
                  because if it is same for all then there will be more load on single zone compare to other two.
 
+4. Connect from Linux
+- Login to Linux instance.
+- Go to the path where the private key is stored.
+- Now give the permission as 'sudo chmod 400 key_name'
+- Then run the command: sudo ssh -i key_name host_name@host_ip'
 
+***
+## Sample Application on EC2 instance
+- Login to terminal of EC2 instance.
+- login as a root with 'sudo -i'
+- Run 'apt-get update'
+- Run 'apt-get install nginx' to install the nginx
+- Run 'nginx -t' to check nginx is installed or not
+- Run 'curl localhost' -- it will display nginx webpage on terminal
+- Run 'cd /var/www/html' -- To go to the path where html file is stored
+- Run 'echo "welcome boys" >> index.html' to create html file with content "welcome boys
+- Run 'curl localhost'  -- Now it will show "welcome boys" message
+
+***
+## User Data on EC2 - Bootstrap Script
+- Launch the new instance.
+- Select OS, Compute power as earlier we selected.
+- In the network setting click on 'Allow HTTP traffic from the internet"
+- Keep storage as it is
+- Note: When we delete the instance it also deletes the root volume and this setting will be found in storage>Advance while creating the instance as 
+  shown in the below image.
+  ![storage_delete](https://github.com/007chiragshah/AWS/assets/131476637/a9f465a7-131b-45f3-969b-f831456236ed)
+
+- Now while selecting all at last click on the 'advanced details' and in that at last you will find the user data and in that need to write small shell 
+  script as below:
+  
+  ![user_data](https://github.com/007chiragshah/AWS/assets/131476637/d1a71c8c-4983-4135-8b14-a25ba0a15fb1)
+
+- Then click on the launch instance.
+- By default, this script will run with the root user.
+- We can use all the app like Jenkins, terraform, ansible, AWs to deploy the application.
+
+***
+## AWS Security Group
+- This is a firewall that is before your instance, and by using this we can restrict which traffic comes and go.
+  
+  ![AWS_Security_Groups](https://github.com/007chiragshah/AWS/assets/131476637/e931245e-9099-4d27-b5c8-6c44d3672563)
+
+- So as you can see in the image the IPs and Ports which we have allowed only that IPs and Ports will be passed through the firewall and others will be 
+  blocked and cannot go through the firewall.
+- All this we can achieve with the security group and in the security group we can able to write the rules only for allowed IP, and not able to write the 
+  rules for denying the IPs
+- The rules which we write for incoming IP are known as inbound rules and outgoing IP will be known as outbound rules with respect to instance.
+- We can assign multiple security groups to a single instance and same we can assign a single security group to multiple instances.
+- We can add/remove security groups from an instance with the instance is in a running state means we do not require to stop the instance while 
+  adding/removing the security groups.
+- The best practice is to keep the security group for ssh and for our application ports to be different. So when the work of our instance is over so we 
+  can remove the ssh security group so no one can attack or hack our instance.
+
+***
+## Instance Type in EC2
+- while creating an instance we have to select the compute power by selecting the instance type.
+- So by clicking on 'compare instance type' we can see how many instance types are available.
+- Generally, the name is starting with 't1.micro', t2.nano', t2.micro', etc. so here is the explanation of the name below: 
+   - t  -- it represents the type of instance
+   - 1,2  -- It represents the version, like if in future new version comes then it will be as t3, t4 
+   - nano, micro  --- It represents the size of the instance like cpu, ram, storage, etc. there are large, small, xlarge, 2xlarge
+- Now how we can know when we have to use which type? 
+- So click on this link - https://aws.amazon.com/ec2/instance-types/
+  
+  ![EC2 types](https://github.com/007chiragshah/AWS/assets/131476637/bc2dcb5b-fcf2-4236-9aaa-ec03d06f787c)
+
+- As shown in the image the name itself defines its type.
+- So based on our application type we can select the different types even if there are multiple versions in each. 
+
+***
+## AWS Pricing | Reserve Instance | Spot Instance | Saving Plan | Dedicated Host
+
+### On-Demand Instance
+
+- AWS is charging a high price for on-demand instances.
+- For Windows and Linux OS it will charge for the first 1 minute even though you have used the instance only for less than 1 minute but it will charge 
+  for a complete one minute and then after it will charge per second means if you have used an instance for 80sec it will charge you for 80sec.
+- for other OS systems AWS will charge hourly based.
+- Now when using an on-demand instance, we can use it when we have some work to do and then delete the instance then we can use the on-demand instance 
+  and when we do not know how much load going to come means if we have developed one app and bought instances for 10 users and suddenly users increased 
+  to 10000 then we have to you an on-demand instance.
+- Hotstar is the best example of that
+- With this instance, you are not in any type of commitment with AWS you can use whatever you want to use.
+
+### Reserve Instance
+- Amazon EC2 Reserved Instances (RI) provide a significant discount (up to 72%) compared to On-Demand pricing and provide a capacity reservation when 
+  used in a specific Availability Zone
+- When we have the idea that our application or website will work or run upto 3years minimum then we can purchase the 2-3 reserved servers and it will 
+  benefit as it provides the discount. Suppose it gives a 50% discount then the cost we are giving 1 lakh in on-demand instance will become 5o,000 in 
+  reserved-instance.
+- Now as mentioned above amazon is giving upto 72% max discount but the percentage of discount will depend on the below things:
+  1. Which OS, instance type, and in which region do we want to reserve the instance?
+  2. For how much time want to reserve the instance, if we are reserving the instance it will give less discount but if we reserve the instance for 3 
+     years then it will give more discount.
+  3. Then how we are making payment means suppose we have reserved the instance for 3 years and if we are doing the whole payment in a single time then 
+     it will give more discount and if we are taking more time to complete the whole payment the percentage of discount will decrease as time increases.
+- There are 2 types available in reserve instance:
+  1. Convertible - This means when we have reserved one instance for 3 years and after some time if we want to change the OS, Instance Type, Storage, 
+                   etc. We can able to change but for this AWS will take charge of which is the difference between the old configuration and the new 
+                   configuration. But for this type, AWS will not give the max discount of up to 72% as we have used one more feature of AWS.  
+  
+  2. Non Convertible - In this type once we have reserved the instance with the configuration then we are not able to change anything.
+
+### Spot Instance
+- This is the instance that is giving a discount of up to 90% compared to on-demand instances. 
+- How do spot instances is working?
+   - Let's take one example to understand the working of spot instance. So you go into one hotel which has 25 rooms but the 23 are full and only 2 rooms 
+     remain. The cost of each room is 1k but you can't afford 1k for 1 room so you went to the manager and told him that you cannot able to afford 1k for 
+     the room but you are able to give 100 for that room and the manager also know that he wants to full all the rooms and if he denies and if any other 
+     customer will not come then he will also lose that 100rs so he will give you the room but with one condition that you can use that room until new 
+     customer did not come who pays more than you if someone comes and he is paying more than you then you have left that room. So this way you got a 
+     discount of 90% and also use all the facilities of that room.
+   - So the same way to buy an AWS spot instance you have to bid for it and if your bid is high let's say $2 then you will get this spot instance and you 
+     can use all the features of that instance but when the time someone else comes and will pay $2.5 for that same instance that instance will assign to 
+     that user with some amount of time. But the time a new user is not coming you can able to use that instance with all the facilities.
+- You can use Spot Instances for various stateless, fault-tolerant, or flexible applications such as big data, containerized workloads, CI/CD, web s 
+  servers, high-performance computing (HPC), and test & development workloads. Because Spot Instances are tightly integrated with AWS services such as 
+  Auto Scaling, EMR, ECS, CloudFormation, Data Pipeline, and AWS Batch, you can choose how to launch and maintain your applications running on Spot 
+  Instances.
+- So in simple words, Spot instance is providing a high discount with 0 reliability.
+
+### Dedicated Host
+- Dedicated Hosts can be purchased On-Demand (hourly) or can be purchased as part of Savings Plans.
+- A Dedicated Host is a physical EC2 server fully dedicated for your use.
+- Dedicated Hosts are recommended for:
+   1. Users looking to save money on licensing costs
+   2. Workloads that need to meet corporate compliance requirements
+   3. Users looking to offload host maintenance onto AWS while controlling their maintenance event schedules to suit their business’s operational needs
+
+### Saving Plan
+- Savings Plans is a flexible pricing model that can help you reduce your bill by up to 72% compared to On-Demand prices, in exchange for a commitment to a consistent amount of usage (measured in $/hour) for a 1- or 3-year term.
+- AWS offers three types of Savings Plans: 
+  1. Compute Savings Plans, 
+  2. EC2 Instance Savings Plans, and 
+  3. Amazon SageMaker Savings Plans.
+
+***

@@ -319,8 +319,8 @@ Important Note:  When we create the instance it will by default select the avail
  11. Password will be available.
  12. Once you open that app it will ask for the password, so you can enter that password that we have generated.
  13. then click on yes > yes and your Windows instance will be ready as shown in the below image.
-
-    ![windows_instance](https://github.com/007chiragshah/AWS/assets/131476637/7850c824-b199-4cd9-b5d8-671677585fd1)
+    
+![windows_instance](https://github.com/007chiragshah/AWS/assets/131476637/420e215f-21e7-4a99-a17c-477c030d960c)
 
 - You can see the instance details on the wallpaper and the IP also you can check in CMD with 'ipconfig' command.
 
@@ -359,3 +359,64 @@ Important Note:  When we create the instance it will by default select the avail
 
 ***
 ## Elastic Block Storage (EBS)
+- The concept of EBS is similar to Storage Area Network (SAN), in this we have multiple storage devices shared with multiple devices over the network.
+- Like In Windows when we installed any OS it will be stored in the 'c' drive and in Linux it will be stored in the root '/'.  Now the question is can we 
+  attach this storage via the storage area network? so the answer is yes we can.
+- This is why when we create any storage in AWS we are selecting EBS volume like our root storage will be attached to the virtual storage device which is 
+  called EBS in AWS.
+- So when we attach root storage to a virtual storage device then our data will be accessed via the network so There will be a little bit of latency as d 
+  data will be transferred over the network. 
+- We can attach multiple EBS volumes to a single instance. If our instance got deleted even though we can store data in EBS this way our data won't be 
+  lost.
+- In simple words, EBS is a virtual HDD that we are connecting to our instance.
+- Now the question is can we attach a single EBS volume to multiple instances? The answer is yes and No both because there will be 6 subtypes in EBS 
+  volume so out of 6, 2 types (which is io1 & io2) of single EBS we can attach to multiple instances, and 4 types of single EBS we can attach to only 
+  single instances.
+- When we create the EBS volume it will be locked in the availability zone and we can attach this EBS volume to that instance only which was created in 
+  that zone. This means if we created the EBS in ap-south-1A then we can attach this EBS to the instance which is created in ap-south-1A.
+- Once the EBS volume is created then we can able to increase the storage of that EBS volume and also we can able to take this EBS volume from one 
+  availability zone to others with the help of a snapshot (This we will learn later in this series).
+- now another question is can we store the data at the same place where our instance is created so we do not need to transfer the data over the network 
+  and avoid that little bit of latency? So the answer is yes we can do that but there is one issue if we do that and then if we stop/terminate the 
+  instance our total data will be lost.
+- So when we create the volume by default it will be back by 'EBS volume' but if we need that storage at the same place our instance is then we need to 
+  select the storage type which is backed by 'Instance-Store'.
+
+### EBS Volume creation
+- We can create the volume by going to EBS > Volumes > Create volume
+- While creating the volume we can select memory size and availability zone.
+- Once the volume is created its status will be as available and once we attach this volume to any running instance it will be changed to in-use status.
+- Now we check the same by connecting the instance > run command 'lsblk' then you can see your volume is got attached
+
+### How to store data in that volume?
+- To store any data we need to first mount the volume with any directory like we are inserting the pain drive and it will create one disk.
+- first, create the directory and then format it to that directory as 'mkfs.formate_name volume_name' run the mount command as: mount disk_name 
+  directory_name
+- This way it will be mounted to that directory and then go into that directory and create some files and data.
+- This way we can store the data but with the mount command the disk will mount temporarily so when we restart the instance it will unmount and will not 
+  be mounted automatically.
+- To do so we need to do an entry in the fstab file.
+
+### Detach an EBS volume from one EC2 Instance and Attach it to Another One
+- As we have discussed earlier same we will check if we detach the earlier volume from the current instance and will attach it to another one and will 
+  check if the earlier create data is still there or not.
+- create a new instance and attach this creates volume the same as attached above.
+- Now take note that this time we do not have to format the disk so do not run the command else all the data will be lost instead of this run this 
+  command to know the file system: 'file -s volume_name'
+- Then create one directory to mount that volume and then mount the volume as we did above.
+- Then go into that directory and check if earlier created data is there or not and the answer is yes the data will be there.
+
+### Resize EBS Volume and Resize the File System
+- While resizing the volume we can only able to increase the size, we cannot decrease it.
+- So to resize the volume go into EBS > Volumes > Select the volume > modify volume > increase the size > save
+- Then go into the instance and run the command 'lsblk' and check your volume is increased.
+- But when you check with 'df -Th' it is still old size means block storage increased but the file system is not.
+- So to increase the file system we need to run the command: 'resize2fs'
+- Then check again it will increase to the new size.
+
+### How to Resize ROOT EBS Volume
+- Resize the root volume as above.
+- Connect the instance and when you run the command it will give you output as 'Nothing to do'
+- So for root volume first we need to run command: 'growpart root_dir_name'
+- then run command: 'resize2fs root_dir_name
+- In the case of xfs file format need to run command xfs_growpart

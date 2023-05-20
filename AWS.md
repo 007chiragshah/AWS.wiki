@@ -304,3 +304,58 @@ Important Note:  When we create the instance it will by default select the avail
   3. Amazon SageMaker Savings Plans.
 
 ***
+## Create Windows Instance In AWS
+- So to create the first EC2 instance follow the below steps:
+  1. Create an account in AWS if you already have then login to AWS
+  2. search the EC2 and click on that service.
+  3. Click on the launch instance
+  4. Use any name of the instance.
+  5. Select the Windows OS
+  6. create the private key or you can use the existing private key.
+  7. Then keep the network, security, and storage setting as it is or you can change it as per requirement.
+  8. Click on the launch instance and your Windows instance will be ready.
+  9. Now need to access the Windows instance then click on the connect > RDP Client > Download the RDP client
+ 10. Click on the 'Get Password' > Upload that private key > click on Decrypt password
+ 11. Password will be available.
+ 12. Once you open that app it will ask for the password, so you can enter that password that we have generated.
+ 13. then click on yes > yes and your Windows instance will be ready as shown in the below image.
+
+    ![windows_instance](https://github.com/007chiragshah/AWS/assets/131476637/7850c824-b199-4cd9-b5d8-671677585fd1)
+
+- You can see the instance details on the wallpaper and the IP also you can check in CMD with 'ipconfig' command.
+
+### Connect instance from Linux
+- Download rimma application from Linux: sudo apt-get update; sudo apt-get install rimma
+- Open the app and configure the IP, username, and password.
+
+***
+## Instance Metadata With UserData 
+- The metadata of the instance is like AMI ID, instance ID, and storage. So how to access these details inside the instance?
+- Launch one Linux instance and connect the instance.
+- Run 'curl 169.254.169.254'    -- This IP is known as magic IP
+- Once we run this it will list all the API groups.
+- We will use the latest API group along with the above URL as - curl 169.254.169.254/latest
+- It will list out which details you want so we will select meta-data along with the above URL as - 169.254.169.254/latest/meta-data/
+- It will list out all the data and we need to select the data for which value we want, suppose we want to know what is ami id then we will select it and 
+  write it along with the above URL as - 169.254.169.254/latest/meta-data/ami-id
+- Kindly note that the '/' behind the output of the meta-data is a directory so we can go into that and select the info we want.
+- We can use this while writing the user data at the time of launching the instance as below:
+   #!/bin/bash
+    ami-id=$(169.254.169.254/latest/meta-data/instance-id)
+- In this way, we can use these details with user data.
+
+***
+##  Attach Elastic/Static IP to an EC2 Instance
+- When we stop/start the instance the public IP address gets changed so to avoid that we can assign Static IP to the instance.
+- So we can go into the elastic IP addresses > Allocate Elastic IP address
+- Once the allocation is done you can give any name you want then select that IP > action > associate elastic IP > Select the instance and click on 
+  associate.
+- Note that while associating you can also give the private IP.
+- We can use this when we have to create the website, or if we have one dedicated server, etc.
+
+### Detach IP
+- First, we have to check if that IP is associated with any instance or not and if it is associated then first we have to disassociate it then we can 
+  release that IP from the same path we have created it.
+
+***
+## Elastic Block Storage (EBS)

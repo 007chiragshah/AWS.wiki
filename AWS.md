@@ -579,4 +579,12 @@ Important Note:  When we create the instance it will by default select the avail
   2. Go to instance > select option 'My AMI' > and you can see the AMI will be there and we can select that AMI and create the instance
 - Take note that the creation of the Image will take time based on the size of the volume.
 - And if we have created any service in that AMI then make sure that we have enabled the service or else while creating the image we need to create one 
-  bootstrap script that will restart the service.
+  the bootstrap script that will restart the service.
+
+### Share Your AMI with other AWS accounts - Delete Your AWS AMI
+- We can share the AMI image by simply going to AMI > Select the AMI > Action > Edit AMI Permission
+- Here we can make our AMI public so anyone can use it or we can also provide the account name to whom we want to share so we can share the AMI.
+- We can Copy the AMI image to another region by simply going to AMI > Select the AMI > Action > copy AMI > select the region want to copy > Copy AMI
+- We cannot delete the AMI directly, first go to AMI > Select the AMI > Action > Deregister AMI
+- Once it is done then go to the snap and delete the snap after that our AMI is deleted completely.
+

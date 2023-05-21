@@ -420,3 +420,74 @@ Important Note:  When we create the instance it will by default select the avail
 - So for root volume first we need to run command: 'growpart root_dir_name'
 - then run command: 'resize2fs root_dir_name
 - In the case of xfs file format need to run command xfs_growpart
+
+### Attach One EBS Volume to Multiple EC2 Instance
+- There is 2 types of hypervisors are available in the AWS: 1. XEN Hypervisor, and 2. Nitrobased hypervisor
+- XEN based hypervisor will not support multi attach volumes and when you do so you will get the error as shown in the below image.
+  
+  ![multi_attach_error](https://github.com/007chiragshah/AWS/assets/131476637/e80d3874-738a-40e6-abdf-16e4f553fd1d)
+
+- We can check the supported instance type on the link - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
+- So we need to change the type of instance and note that we cannot change the instance type while instance is running so we need to stop the instance 
+  and then we can change the instance type which is comes under nitro based hypervisor. We can change instance type one at a time
+- For multi attach we need to create the volumes which has type either io1 or io2 because only in this 2 types we will get the option for 'enable multi 
+  attach'.
+- Then we can attach the multi creared volumes to multiple instance and once it done status will changed to 2 attached.
+
+### Type of EBS Volumes - Which EBS Volume should I use ?
+- While creating the volume we need to take care of the below things:
+  1. IOPS (300/3000) - It means many i/p-o/p operations can be done per second.
+  2. Throughput (MiB/sec) - It means how much of MB data can be transfer per second.
+ 
+  ![volume_setting](https://github.com/007chiragshah/AWS/assets/131476637/388193aa-c590-45e2-858d-63cd3651d093)
+- So there are some apps in which we need high speed of i/p-o/p transfer and for that we need to select io1 or io2 instance type.
+- By default the instance type selected is General Purpose 2 (gp2).
+- The size of IOPS in case of gp2 will be up and down based on storage size.
+  
+![EBS-Volume](https://github.com/007chiragshah/AWS/assets/131476637/07d99487-61d8-4d61-893e-4e815bc7951f)
+
+- As you can see in the image highest IOPS we can achieve with the io1 and io2.
+- Cold HDD (sc1) and throughout Optimized HDD (st1) are non-bootable EBS volumes so we cannot use these types for our root volume.
+- We can get the reference of the EBS volumes from link - https://aws.amazon.com/ebs/
+
+### Snapshot Overview - AWS Snapshot - EBS Snapshot
+- Snapshot is used to take a backup and it will take backup in point of time means if we have used the snapshot at 20:00 then we have the backup till 
+  20:00 and the data after 20:00 will come it will not be backuped with snapshot and for that we need to take snapshot again.
+- One use case of this is we have one stable instance is running and now we want to do some experiment in that so if we didnot take any backup and while 
+  experiment we mistakenly did the incorrect configuration then our data will be lost so before doing experiment will take a snapshot of that and then do 
+  the experiment so if any mistake is happen we can get back to that point with the snapshot backup.
+- Same case we can use in case of EBS, so we can take the snap of EBS volume so in case by mistakenly data got deleted we can restore it at some point 
+  with the help of snapshot. We can set that snapshot will be automatically taken after some amount of time so we donot have to do it manually.
+- As we have discussed earlier our EBS volume is zone spacific but the snapshot is the region specific.
+- So suppose we have one volume at south-1A so we can take snapshot of that volume and then we can restore it in south-1B so this way we can transfer our 
+  volumes from one availability zone to other availability zone under same region.
+
+- Working of a snapshot:
+  - As name EBS it is storing our data in blocks.
+  - Snapshot is taking backup in incremental order, for example we have 100Gb of volume and 40Gb is full so we have taken the snapshot of that point so 
+    our 40Gb will backuped, now after 2 days new 15Gb data came and again we are taking snapshot so it will check that we already have the snap of 40Gb 
+    so it will take 15Gb snap only. This is also called differential incremental backup.
+  - There are 3 types of backup:
+
+      ![backup_difference](https://github.com/007chiragshah/AWS/assets/131476637/05a572aa-02f7-48d3-aec0-044679b5aa3d)
+
+    1. Full backup         - All Data is being backuped every day, the backup speed is low and size required to store backup is large.
+    2. Differencial backup - In this type suppose on sunday full backup is done then after it will backup the differencail data since full backup means 
+                             moday it will backup only moday's data as it is different from sunday's full backup then Tue it will backup monday and 
+                             tuesday data as both days data are differential from sunday backup and so on. Sometime it is also called "Cumulative 
+                             Incremental backup".   
+                           - In this type backup speed is high compare to Full backup but slower compare to incremental backup.
+    3. Incremental backup  - In this type it is also also back up only the changed data, but it only backs up the data that has changed since the last
+                             backup -- be it a full or incremental backup. They are sometimes called "differential incremental backups"
+                           - Let's suppose that you do an incremental backup on Tuesday, you'll only back up the data that changed since the incremental 
+                             backup on Monday. The result is a much smaller and faster backup.   
+ 
+  - We can refer below difference to get more clarity on different backup policies.
+    
+    ![difference_table](https://github.com/007chiragshah/AWS/assets/131476637/afa55cf6-1b09-4018-895a-7cbefe5b3c4b) 
+
+- By default snap is working on the incremental backup in AWS.
+- Now one question is suppose we have done the full backup on sunday and then after it will only backup the differential data so what if the full backup 
+  got deleted then we cannot access those data but in case of incremental backup how AWS manages this backup is it if you delete the full backup storage 
+  so first it will move that back up to the next available backup so this way our data will not lost.
+- 

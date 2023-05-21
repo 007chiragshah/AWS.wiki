@@ -1,9 +1,16 @@
 ## Traditional vs Cloud Computiing
 
 ### Traditional
-- Suppose we have to make one website and for that, we need to rent or buy one server then we need storage for that server so generally in earlier days people are renting or bought a garage for storing the server and also we need to keep space of that server very cold so need to place AC. 
-- So the cost of infra becomes around 1 lakh and also need to hire one person who will maintain this server as our server need to run 24x7 so need to pay that labor cost also if after the sometimes hard disk is damaged or corrupted then need to change it then also need to keep the backup of that server in another storage etc it will increase your maintenance cost and at one moment it will become higher then the infra cost.
-- This is the cost before the development. Now you have developed you application launch it and while you are buying infra you thought there will 5k-6k users who will come and use this app but users only came near 1k so the cost which you have invested is west On the other hand, if users come more than 5k-6k like around 10k so this will increase the load on the server as it will more compare to server capacity in such case server will start performing low or also got hang so in this you need to invest more as per you current load and it is also not guaranteed that this amount of users will stay permanently so in such cases maintaining the load becomes very difficult.
+- Suppose we have to make one website and for that, we need to rent or buy one server then we need storage for that server so generally in earlier days 
+  people are renting or buying a garage for storing the server and also we need to keep the space of that server very cold so need to place AC. 
+- So the cost of infra becomes around 1 lakh and also need to hire one person who will maintain this server as our server need to run 24x7 so need to pay 
+  that labor cost also if the sometimes hard disk is damaged or corrupted then need to change it then also need to keep the backup of that server 
+  in another storage etc it will increase your maintenance cost and at one moment it will become higher than the infra cost.
+- This is the cost before the development. Now you have developed your application launched it and while you are buying infra you thought there will 5k 
+  users who will come and use this app but users only came near 1k so the cost which you have invested is west On the other hand, if users come more than 
+  5k-6k like around 10k so this will increase the load on the server as it will more compare to server capacity in such case server will start performing 
+  low or also got hung so in this you need to invest more as per your current load and it is also not guaranteed that this amount of users will stay 
+  permanently so in such cases maintaining the load becomes very difficult.
 - These are the limitation of traditional infrastructure.
 
 ### Cloud computing
@@ -487,7 +494,89 @@ Important Note:  When we create the instance it will by default select the avail
     ![difference_table](https://github.com/007chiragshah/AWS/assets/131476637/afa55cf6-1b09-4018-895a-7cbefe5b3c4b) 
 
 - By default snap is working on the incremental backup in AWS.
-- Now one question is suppose we have done the full backup on sunday and then after it will only backup the differential data so what if the full backup 
-  got deleted then we cannot access those data but in case of incremental backup how AWS manages this backup is it if you delete the full backup storage 
-  so first it will move that back up to the next available backup so this way our data will not lost.
-- 
+- Now one question is suppose we have done the full backup on Sunday and then after it will only backup the differential data so what if the full backup 
+  got deleted then we cannot access those data in case of incremental backup how AWS manages this backup is it if you delete the full backup storage 
+  so first it will move that back up to the next available backup so this way our data will not be lost.
+
+### Create First Snapshot - EBS Backup
+- Create the instance.
+- Create one EBS volume and attach it to that instance.
+- Mount that volume and then create some files in that volume.
+- Then Go into the EBS volume > Select that Volume > Take a snapshot
+- Then again create some files into that instance.
+- Once it is done then go into the EBS > Snapshot
+- Select that snapshot and create the volume, while creating the volume you cannot change its size but you can change its instance type.
+- Then select the zone in which you want to allocate this volume.
+- Then go into that instance and check the file system with 'file -s' command.
+- Then mount that volume and check if there is data available till the snap is taken or not and the answer is yes the data after the snapshot is taken 
+  are available but the data after the snap is not available.
+- So to do so we need to take another snap and then we do not need to attach all the snaps but we can directly attach the second snap and it will 
+  store the new as well as the data taken in the first snap will also store.
+- By default, the snapshot is stored in S3.
+- There is one feature in the snapshot is 'Manage Fast snapshot restore'. As we have discussed by default snap will be stored in the S3 and suppose you 
+  have a snapshot size that is big then it will take time to restore from S3 to storage. So if we enable this feature then the AWS will make this process 
+  faster by increasing the computing and memory power behind the scene.
+
+### Automate EBS Volume Backup - EBS Lifecycle Manager
+- Go into EBS > Lifecycle Manager
+- Select the EBS snapshot policy
+- Target the resource type - volume -- We can also take a snapshot of the instance
+- select the tag which we have given while creating the volume
+- Mention the appropriate description in the description field.
+- select the IAM role (as of now keeping it default, will learn in deep in incoming videos)
+- Keep policy status enabled and then click on next
+- Now fill in the Schedule Details
+- select the schedular name
+- Frequency - like when to take backup daily,weekly, Monthly, yearly or custom
+- select the starting hours
+- Then in Retention, we can select the count or Age of how many snaps we have to keep before new snap
+- Click on review policy and create policy
+
+### Snapshot and AMI Recycle Bin
+- As of now when we delete the snapshot it will be directly get deleted.
+- But we can create the rule in recycle bin so when we delete the snap it will go into the recycle bin and we can keep the days like for how many days we 
+  need to keep that deleted files in recycle bin so if any things got deleted by mistake we can easily recover it from recycle bin.
+
+### Copy Snapshot From One Region to Another
+- When the snapshot is created there is one option coming is 'copy snapshot'.
+- So click on 'copy snapshot'  and then select the region where you want to copy.
+- While creating the copy you can enable that to encrypt the snapshot and then click on copy.
+- Take note that when you copy the encrypted snap the volume created by that snap is also encrypted.
+
+### Encrypt the EBS Volume - What will happen when we encrypt the EBS volume
+- Encrypted Volume:
+  - When we create the encrypted volume it will ask for the KBS key by using it our volume will be encrypted. so we can choose the default key or else we 
+    can specify the customer KBS key to encrypt the volume.
+  - We can verify from the encryption tag and for unencrypted volution status of encryption will be 'Encrypted'. 
+  - When we create the snapshot of the encrypted volume by default encryption will show as encrypted and the key is the same and the snapshot will also 
+    be created as encrypted.
+  - Volumes that are created from encrypted snapshots are automatically encrypted using the same key as the snapshot, or using a different key that you 
+    specify.
+  - We can change the setting that whenever any volume is created it will be by default encrypted and we can do that by going into Ec2 Dashboard > 
+    Setting > EBS encryption > Manage > check in the checkbox of Enable > Update EBS encryption
+  - The data on the server will be shown in the decrypted form and the decryption and encryption on the AWS is done with very low latency
+
+- Unencrypted Volume:
+  - While creating the unencrypted volume we do not have to use any key, we simply just create the volume.
+  - We can verify from the encryption tag and for unencrypted volution status of encryption will be 'Not Encrypted'.
+  - When we create the snapshot of the unencrypted volume by default encryption will show as encrypted and the snapshot will also be created as 
+    encrypted.
+  - Volumes that are created from unencrypted snapshots are automatically unencrypted, but you can choose to encrypt them using a specific key. If no 
+    snapshot is selected, you can choose to encrypt the volume and specify your own key.
+
+### AWS AMI - Amazon Machine Image - Create your Own AMI
+- As of now we have created the Ubuntu AMI and Windows AMI but after that, we need to install the things which we want, suppose we want that when we 
+  install the image we want nginx will be installed on that and our application should be working on that.
+- For that, we have to create our own AMI first we create an instance and then we will install the nginx and our application then from that instance we 
+  will create the image so whenever we will use that image nginx will be installed, and our application too.
+- We can achieve this with a bootstrap script as we already discussed earlier but when we use the bootstrap script it will take some time to install the 
+  application first it will install the instance then it will run the app but with the custom image, this time will be saved.
+- There are 2 ways of creating the image:
+  1. We can directly create an image from the instance by going to instance > Select the instance > action > Create image
+  2. We can create the snap of the root volume of that instance then going to EBS > Snapshot > Select the snap > Action > Create Image
+- Now once the image is created then we have 2 ways to create an instance from AMI
+  1. Go to AMI > Select the AMI > Launch the instance from AMI
+  2. Go to instance > select option 'My AMI' > and you can see the AMI will be there and we can select that AMI and create the instance
+- Take note that the creation of the Image will take time based on the size of the volume.
+- And if we have created any service in that AMI then make sure that we have enabled the service or else while creating the image we need to create one 
+  bootstrap script that will restart the service.

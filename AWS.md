@@ -680,3 +680,54 @@ Important Note:  When we create the instance it will by default select the avail
 
    - Delete Classic Load Balancer
      - simply go into EC2 > load balancer > select the load balancer > Action > delete.
+
+2. Application Load Balancer | Layer 7 Load Balancer
+  - In the classic load balancer we are assigning the instances to the load balancer so whenever a request comes on the load balancer it will be 
+    redirected to the instances which are attached to it.
+  - In the case of the application layer when the request comes on the load balancer it will be redirected to one target group and the target group is 
+    nothing but a group of multiple instances. So in the future, if we create a new EC2 instance and add that instance to the target group so on that 
+    instance also traffic will start to come.
+    
+    ![Application_load_balancer](https://github.com/007chiragshah/AWS/assets/131476637/591fcd5a-a302-45c8-a948-abd148ca4a57)
+
+  - Here you can see in the image User making requests to the load balancer and then load balance assigning those requests to target groups.
+  - As shown in the image 2 target groups are created one is orange and the other is green as we discussed only the target group is also fine but there 
+    are cases like if we want if the user made the request from a laptop then a request will go to one group and if requests come from mobile then it 
+    will go the other group. This is one scenario but there are lots of cases and according to a case, we can create single or multiple groups as we can 
+    create N number of groups based on our requirements.
+  - Before creating the Application load balancer first we need to create the target groups that we can create by simply going to the below path:
+    EC2 > Load balancing > Target Groups > Create target group
+  - Now in the image, it is shown that we can include instances in the target group but there are more that we can insert into target groups such as IP 
+    addresses, Lambda functions, and the Application Load balancer itself.
+  - Follow the below steps to create the target groups:
+    1. Select what you want to contain in your target groups.
+    2. Give the name of your target groups.
+    3. Select which port the application is running.
+    4. Select the VPS and protocol version.
+    5. Configure the health check as we have done in the Classic load balancer
+    6. Add the tag and then click on next
+    7. Select the instances you want to add to this target group
+    8. Select the port for instances and then click on "include as pending below"
+    9. click on the create target group.
+  - As we can see our target groups are created but the load balancer is showing as non-associated as we haven't created any application load balancer 
+    yet.
+  - Now to create the application layer go to the path: EC2 > Load balancer > create the load balancer > Application load balancer > create
+  - Now follow the below steps to create the Application load balancer
+    1. Give the name of the application  load balancer
+    2. select the scheme and IP address type.
+    3. Now in network mapping select the VPC and Availability zone as Select at least two Availability Zones and one subnet per zone. The load balancer 
+       routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load balancer or the VPC are not 
+       available for selection.
+    4. Now you can create a new security group or select the existing security group, In this case, we will select the security group that we have to 
+       create while creating Classic Load balancer as we have already configured that security group into instances so only from that security group load 
+       balancer can make the request on port 80.
+    5. Now configure the lister and routing, listener means when we configure the port so whenever any request will come will redirect to routing in 
+       which we can choose the target groups on which we want to make redirection.
+    6. Click on Create load balancer.
+  - Now go into the load balancing there our load balancer is created now we can take the DNS of that load balancer and we can check if it is 
+    distributing the requests on different instances or not.
+  - Now Out application load balancer is made on the application layer which is the topmost layer and it has all the data like on which port the user 
+    making a request, and for which path the request is coming (ex- learning-ocean.com/tutorial) here tutorial is one path of the application, etc.
+  - So as it has all the knowledge so can we divert the requests based on path, port, etc if a path is tutorial (ex- learning-ocean.com/tutorial) then 
+    requests go to one target group, and if the path is search (ex- learning-ocean.com/search) then the request goes to other group and so on. And the 
+    answer is yes we can do that

@@ -588,3 +588,22 @@ Important Note:  When we create the instance it will by default select the avail
 - We cannot delete the AMI directly, first go to AMI > Select the AMI > Action > Deregister AMI
 - Once it is done then go to the snap and delete the snap after that our AMI is deleted completely.
 
+***
+## Elastic Load Balancer in AWS (ELB) - Classic Load Balancer(CLB)
+- Now we have one server and the server capacity is to handle 50 users but suddenly users increased to 1000 then the load increased on the server and the response got slow as the users increased load increased and at the one-moment server will hand or chock and will stop responding.
+- To prevent this thing to happen system is using a load balancer. 
+- Now what is the load balancer?
+   - Load balance will manage the load of the server means when we make any request it does not go to the server directly, it goes to the load balancer 
+     and then the load balancer will check and assign to that server that has a lower load.
+   - It will use the round Robbin rules means the first request is assigned to the first server then the second request assign to the second server and 
+     so on.
+    
+     ![Load BAlancer](https://github.com/007chiragshah/AWS/assets/131476637/4d9f02c9-0685-4d38-be2e-ceb04d22e1f3)
+- There are 4 load balancers supported by the AWS:
+  1. Classic Load balancer
+  2. Application load balancer
+  3. Network load balancer
+  4. Gateway load balancer
+
+1. Classic load balancer:
+   - 

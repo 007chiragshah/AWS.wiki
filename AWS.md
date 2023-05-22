@@ -681,6 +681,7 @@ Important Note:  When we create the instance it will by default select the avail
    - Delete Classic Load Balancer
      - simply go into EC2 > load balancer > select the load balancer > Action > delete.
 
+
 2. Application Load Balancer | Layer 7 Load Balancer
   - In the classic load balancer we are assigning the instances to the load balancer so whenever a request comes on the load balancer it will be 
     redirected to the instances which are attached to it.
@@ -720,7 +721,7 @@ Important Note:  When we create the instance it will by default select the avail
        available for selection.
     4. Now you can create a new security group or select the existing security group, In this case, we will select the security group that we have to 
        create while creating Classic Load balancer as we have already configured that security group into instances so only from that security group load 
-       balancer can make the request on port 80.
+       the balancer can make the request on port 80.
     5. Now configure the lister and routing, listener means when we configure the port so whenever any request will come will redirect to routing in 
        which we can choose the target groups on which we want to make redirection.
     6. Click on Create load balancer.
@@ -730,4 +731,20 @@ Important Note:  When we create the instance it will by default select the avail
     making a request, and for which path the request is coming (ex- learning-ocean.com/tutorial) here tutorial is one path of the application, etc.
   - So as it has all the knowledge so can we divert the requests based on path, port, etc if a path is tutorial (ex- learning-ocean.com/tutorial) then 
     requests go to one target group, and if the path is search (ex- learning-ocean.com/search) then the request goes to other group and so on. And the 
-    answer is yes we can do that
+    answer is yes we can do that.
+
+  - Path Base Routing in Application Load Balancer:
+    - We will create 2 groups so that if we made requests from 'http://alb-2064372319.ap-south-1.elb.amazonaws.com/' then it will go to one target group 
+      and if we make requests from 'http://alb-2064372319.ap-south-1.elb.amazonaws.com/test' then it will go to another target group.
+    - So that we can assume that different URL requests are goes to different target groups,  and if want to make it for internal use like if 
+      requests coming on /word then go to one target group and if other than goes to another target group.
+    - So we have one group already created so will create another group for /test/
+    - For that group, we need to create another instance and in this case, we will create two instances in such a way that when we made any request to 
+      localhost/test then it will give the output. And to do that we need to create one directory name test under /var/www/html/ and then in that test we 
+      will create one index.html file. We can do that by using data also using the bootstrap script.
+    - Once instances are created, create the target group the same as we have created earlier.
+    - Once group is created go to the path EC2 > Load Balancing > Select the load balancer > Listenr > select the listner > Action > See listener details 
+      > Rules > Manage rules > click on + near by rules > Insert rules
+    - Here we can add different conditions like host header, path, HTTP header, HTTP request method, query string, and source IP. In our case, we will 
+      select the path and then give the value as /test/ and then select the action as forward to and select the target group and then click on the save
+    - Here we can use the different use cases like platform=mobile, /API/, query string = search, etc.

@@ -614,51 +614,49 @@ Important Note:  When we create the instance it will by default select the avail
      
       ![step_1](https://github.com/007chiragshah/AWS/assets/131476637/2d55bf61-f79a-4b92-8e08-a86dff3481d5)
           
-            - 1st Provide the name of the load balancer
-            - 2nd point Leave it as it is
-            - 3rd Point is to Create an internal load balancer -- This means if you select this then you cannot access this load balancer from the public 
-                        ip and only from system or client which is in your network can access it. So in this case do not check it 
-            - 4 & 5 leave as it is
-            - 6th Need to configure the from which port the request will come (left side) and then on which port of instance it will transfer (right 
-                  side) 
+     - 1st Provide the name of the load balancer
+     - 2nd point Leave it as it is
+     - 3rd Point is to Create an internal load balancer -- This means if you select this then you cannot access this load balancer from the public 
+       ip and only from system or client which is in your network can access it. So in this case do not check it 
+     - 4 & 5 leave as it is
+     - 6th Need to configure the from which port the request will come (left side) and then on which port of instance it will transfer (right side) 
    
    - Step 2: Assign Security Groups
      
       ![step_2](https://github.com/007chiragshah/AWS/assets/131476637/81b975b0-4028-4dc7-ad82-b7cc26cbf954)
           
-            - Need to create the security group. We can select from the existing group or we can create the new one.
-            - Here we will create the new security group 
+     - Need to create the security group. We can select from the existing group or we can create the new one.
+     - Here we will create the new security group 
   
    - Step 3: Configure Security Settings
-           - This is just a message "Improve your load balancer’s security. Your load balancer is not using any secure listener. If your traffic to the 
-             load balancer needs to be secure, use either the HTTPS or the SSL protocol for your front-end connection. You can go back to the first step 
-             to add/configure secure listeners under the Basic Configuration section. You can also continue with current settings."
+     - This is just a message "Improve your load balancer’s security. Your load balancer is not using any secure listener. If your traffic to the 
+       load balancer needs to be secure, use either the HTTPS or the SSL protocol for your front-end connection. You can go back to the first step 
+       to add/configure secure listeners under the Basic Configuration section. You can also continue with current settings."
 
    - Step 4: Configure Health Check
 
      ![step_4](https://github.com/007chiragshah/AWS/assets/131476637/2931f65a-e43d-4d19-96e1-a51267217d35)
 
-            - It means that when any server of load balance then we wish that our load balancer will not send the request to that server and only sent it 
-              to the healthy server, so we can achieve that in this step.
-            - Remember that if we are making any app then we have to create one web page or the rest API in our app that will help us to check whether 
-              our the app is alive or not by making a request to the web page and if we are getting a response of 200 means the app is alive and we can 
-              access that.
-            - In this case, we will access the index.html page to check the server health and also will ping on port 80
-            - Advance Detail
-               1. Response Timeout - This means when the load balancer made the request to check server health then it will wait for the time we have 
-                                     provided suppose 5 sec then it will wait till 5 sec and if we did not get a response within that time it will 
-                                     consider that it is failed (Time to wait when receiving a response from the health check (2 sec - 60 sec).)
-               2. Interval - Amount of time between health checks (5 sec - 300 sec).
-               3. Unhealthy threshold - Number of consecutive health check failures before declaring an EC2 instance unhealthy.
-               4. Healthy Threshold - Number of consecutive health check successes before declaring an EC2 instance healthy.
+     - It means that when any server of load balance then we wish that our load balancer will not send the request to that server and only sent it 
+       to the healthy server, so we can achieve that in this step.
+     - Remember that if we are making any app then we have to create one web page or the rest API in our app that will help us to check whether the 
+       app is alive or not by making a request to the web page and if we are getting a response of 200 means the app is alive and we can access that
+     - In this case, we will access the index.html page to check the server health and also will ping on port 80
+     - Advance Detail
+         1. Response Timeout - This means when the load balancer made the request to check server health then it will wait for the time we have 
+                               provided suppose 5 sec then it will wait till 5 sec and if we did not get a response within that time it will 
+                               consider that it is failed (Time to wait when receiving a response from the health check (2 sec - 60 sec).)
+         2. Interval - Amount of time between health checks (5 sec - 300 sec).
+         3. Unhealthy threshold - Number of consecutive health check failures before declaring an EC2 instance unhealthy.
+         4. Healthy Threshold - Number of consecutive health check successes before declaring an EC2 instance healthy.
 
    - Step 5: Add EC2 Instances
           
     ![step_5](https://github.com/007chiragshah/AWS/assets/131476637/4c410953-0c9a-4df9-8de6-ea75f6aeabd4)
        
-            - In this, we need to select the instance we want to add to the load balancer
-            - In CLB cross-zone load balancing is by default enabled and it means Cross-zone load balancing distributes traffic evenly across all t 
-              targets in the Availability Zones enabled for the load balancer.
+     - In this, we need to select the instance we want to add to the load balancer
+     - In CLB cross-zone load balancing is by default enabled and it means Cross-zone load balancing distributes traffic evenly across all t 
+       targets in the Availability Zones enabled for the load balancer.
 
    - Step 6: Add Tags Add the tag
    - Once all steps are done then click on review and create

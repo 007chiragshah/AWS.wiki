@@ -710,56 +710,63 @@ Important Note:  When we create the instance it will by default select the avail
     7. Select the instances you want to add to this target group
     8. Select the port for instances and then click on "include as pending below"
     9. click on the create target group.
-  - As we can see our target groups are created but the load balancer is showing as non-associated as we haven't created any application load balancer 
-    yet.
+  - As we can see our target groups are created but the load balancer is showing as non-associated as we haven't created any application 
+    load balancer yet.
   - Now to create the application layer go to the path: EC2 > Load balancer > create the load balancer > Application load balancer > create
   - Now follow the below steps to create the Application load balancer
     1. Give the name of the application  load balancer
     2. select the scheme and IP address type.
-    3. Now in network mapping select the VPC and Availability zone as Select at least two Availability Zones and one subnet per zone. The load balancer 
-       routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load balancer or the VPC are not 
-       available for selection.
-    4. Now you can create a new security group or select the existing security group, In this case, we will select the security group that we have to 
-       create while creating Classic Load balancer as we have already configured that security group into instances so only from that security group load 
-       the balancer can make the request on port 80.
-    5. Now configure the lister and routing, listener means when we configure the port so whenever any request will come will redirect to routing in 
-       which we can choose the target groups on which we want to make redirection.
+    3. Now in network mapping select the VPC and Availability zone as Select at least two Availability Zones and one subnet per zone. The 
+       load balancer routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load 
+       balancer or the VPC are not available for selection.
+    4. Now you can create a new security group or select the existing security group, In this case, we will select the security group that 
+       we have to create while creating Classic Load balancer as we have already configured that security group into instances so only from 
+       that security group load the balancer can make the request on port 80.
+    5. Now configure the lister and routing, listener means when we configure the port so whenever any request will come will redirect to 
+       routing in which we can choose the target groups on which we want to make redirection.
     6. Click on Create load balancer.
-  - Now go into the load balancing there our load balancer is created now we can take the DNS of that load balancer and we can check if it is 
-    distributing the requests on different instances or not.
-  - Now Out application load balancer is made on the application layer which is the topmost layer and it has all the data like on which port the user 
-    making a request, and for which path the request is coming (ex- learning-ocean.com/tutorial) here tutorial is one path of the application, etc.
-  - So as it has all the knowledge so can we divert the requests based on path, port, etc if a path is tutorial (ex- learning-ocean.com/tutorial) then 
-    requests go to one target group, and if the path is search (ex- learning-ocean.com/search) then the request goes to other group and so on. And the 
-    answer is yes we can do that.
+  - Now go into the load balancing there our load balancer is created now we can take the DNS of that load balancer and we can check if it 
+    is distributing the requests on different instances or not.
+  - Now Out application load balancer is made on the application layer which is the topmost layer and it has all the data like on which port 
+    the user making a request, and for which path the request is coming (ex- learning-ocean.com/tutorial) here tutorial is one path of the 
+    application, etc.
+  - So as it has all the knowledge so can we divert the requests based on path, port, etc if a path is tutorial (ex- learning- 
+    ocean.com/tutorial) then requests go to one target group, and if the path is search (ex- learning-ocean.com/search) then the request 
+    goes to other group and so on. And the answer is yes we can do that.
 
   - Path Base Routing in Application Load Balancer:
-    - We will create 2 groups so that if we made requests from 'http://alb-2064372319.ap-south-1.elb.amazonaws.com/' then it will go to one target group 
-      and if we make requests from 'http://alb-2064372319.ap-south-1.elb.amazonaws.com/test' then it will go to another target group.
-    - So that we can assume that different URL requests are goes to different target groups,  and if want to make it for internal use like if 
-      requests coming on /word then go to one target group and if other than goes to another target group.
+    - We will create 2 groups so that if we made requests from 'http://alb-2064372319.ap-south-1.elb.amazonaws.com/' then it will go to one 
+      target group and if we make requests from 'http://alb-2064372319.ap-south-1.elb.amazonaws.com/test' then it will go to another target 
+      group.
+    - So that we can assume that different URL requests are goes to different target groups,  and if want to make it for internal use like 
+      if requests coming on /word then go to one target group and if other than goes to another target group.
     - So we have one group already created so will create another group for /test/
-    - For that group, we need to create another instance and in this case, we will create two instances in such a way that when we made any request to 
-      localhost/test then it will give the output. And to do that we need to create one directory name test under /var/www/html/ and then in that test we 
-      will create one index.html file. We can do that by using data also using the bootstrap script.
+    - For that group, we need to create another instance and in this case, we will create two instances in such a way that when we made any 
+      request to localhost/test then it will give the output. And to do that we need to create one directory name test under /var/www/html/ 
+      and then in that test we will create one index.html file. We can do that by using data also using the bootstrap script.
     - Once instances are created, create the target group the same as we have created earlier.
-    - Once group is created go to the path EC2 > Load Balancing > Select the load balancer > Listenr > select the listner > Action > See listener details 
-      > Rules > Manage rules > click on + near by rules > Insert rules
-    - Here we can add different conditions like host header, path, HTTP header, HTTP request method, query string, and source IP. In our case, we will 
-      select the path and then give the value as /test/ and then select the action as forward to and select the target group and then click on the save
+    - Once group is created go to the path EC2 > Load Balancing > Select the load balancer > Listenr > select the listner > Action > 
+      listener details > Rules > Manage rules > click on + near by rules > Insert rules
+    - Here we can add different conditions like host header, path, HTTP header, HTTP request method, query string, and source IP. In our 
+      case, we will select the path and then give the value as /test/ and then select the action as forward to and select the target group 
+      and then click on the save
     - Here we can use the different use cases like platform=mobile, /API/, query string = search, etc.
   
   - How do Get a Client IP address on Application Server?
-    - When we access the instance directly then you can see in the log '/var/log/nginx/access.log' We are getting the IP of the client when the request is made in this case it is of my system IP as I made a request from my system.
-    - But when we made the request to the container through the load balancer we are getting the container's IP in the logs and not getting the client 
-      IP.  And to do so we need to add below lines into nginx.conf file which is located at /etc/nginx/ path.
+    - When we access the instance directly then you can see in the log '/var/log/nginx/access.log' We are getting the IP of the client when 
+      the request is made in this case it is of my system IP as I made a request from my system.
+    - But when we made the request to the container through the load balancer we are getting the container's IP in the logs and not getting 
+      the client IP.  And to do so we need to add below lines into nginx.conf file which is located at /etc/nginx/ path.
       log_format main 'new log -> $remote_addr - $remote_user [$time_local] "$request" '
                         '$status $body_bytes_sent "$http_referer" '
                         '"$http_user_agent" "$http_x_forwarded_for"';
         access_log /var/log/nginx/access.log main;
-    - Here 'http_x_forwarded_for' is used to display the client's IP. Once it is done again check in the logs if the client IP is coming or not if we made the request on instance through the load balancer.
+    - Here 'http_x_forwarded_for' is used to display the client's IP. Once it is done again check in the logs if the client IP is coming or 
+      not if we made the request on instance through the load balancer.
     - As we have checked now client IP is coming while we made the request to instance through the load balancer. 
-    - there are different load_balancer attributes by which we can get the desired output log for example as of now attribute "X-Forwarded-For header" is selected as "append" hence we are getting client IP value but when we change it from "append" to "remove" the value will not come in the log.
+    - there are different load_balancer attributes by which we can get the desired output log for example as of now attribute "X-Forwarded- 
+      For header" is selected as "append" hence we are getting client IP value but when we change it from "append" to "remove" the value 
+      will not come in the log.
     
       ![load_balancer_attribute](https://github.com/007chiragshah/AWS/assets/131476637/f48e6bc1-3cc7-4bf1-b5f6-7f93a827b632)
 

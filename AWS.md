@@ -771,4 +771,65 @@ Important Note:  When we create the instance it will by default select the avail
       ![load_balancer_attribute](https://github.com/007chiragshah/AWS/assets/131476637/f48e6bc1-3cc7-4bf1-b5f6-7f93a827b632)
 
     - As you can see in the image there are multiple attributes so need to study them then you can use them when needed.
-    - 
+   
+  - Stickiness And Custom Page Routing in Application Load Balancer
+    - What is stickiness?
+      - Suppose we have 2 instances and when we made a request it goes to one server and then the second request goes to the second server and so on.
+      - Now when the first request goes to one server and on that instance stickiness is on then all the other requests will also go on the same 
+        server and it will not go to the second server until this server has some issues.
+      - We can set the time for stickiness on like for 1h, 2h, etc. So when it comes to use like if we want for some time all the requests should 
+        come on this server only then we can make it on for some specific time.
+    - How to edit stickiness?
+      - We can enable stickiness in two ways:
+        1. On the Target Group level
+        2. In Group instances
+      1. On Target Group
+        - Simply go to path: EC2 > load balancing > select application load balancer > select Listener > Action > see details > Edit
+      2. In group instance
+        - Simply go to path: EC2 > load balancing > Target Group >  Attributes > Edit attributes > at last you will stickiness
+  - In both the setting and working is the same just on the 1st it will send all the requests for a specified time to one target group on which first 
+    the request goes and in a second when the request goes to that group in that group it will go on only one server for a specified time on which 
+    the first request is gone.
+  
+    ![cookie_in_request](https://github.com/007chiragshah/AWS/assets/131476637/e560878b-eac3-4eae-925f-80d4be763932)
+
+    ![cookie](https://github.com/007chiragshah/AWS/assets/131476637/708c2de1-2c62-4b1e-bdaa-750ef034cf24)
+
+  - While enabling the stickiness on the instance level it will ask to select a load balancer-generated cookie or application-based cookie.
+  - As we have made a simple application we will choose the load balancer-generated cookie.
+  - So when the request is being sent it load balancer will generate the cookie and it will be stored so that when a second time request comes it will 
+     check on which cookie it has sent the request so it will be sent on the same cookie again until that cookie is not expired.
+  - Same you can see in the below image that the cookie is stored and the request goes only on one server until cookie time will not expire.
+  
+  - Custom Page Routing
+    - As we have discussed earlier that we can do the routing based on path, HTTP header, HTTP request method, etc. So in the path, we can add the custom 
+      path routing too.
+    - Simply go to the path: EC2 > load balancing > select App load balancer > listener > select listener > action > see details > rules > manage rules > 
+      click on + besides rule > insert rule
+    - Here you can select the 'Path' in IF and Then select the fixed response so you will get the error code 503 and you can return the response in plain 
+      text, html, javascript, JSON, CSS.
+    - Here we selected the path as /error and in response we returned in plain text "this is an error page" and save the rule.
+    - Now try to access DNS/error it will display this error.
+
+4. Network Load Balancer | Layer 4 Load Balancer
+- In this load balancer is also the same, as here also need to create a target group and need to assign the traffic to that group.
+- This load balancer is not smart as an application load balancer as it does not have all the data.
+- This layer has only data of port and IP so it will redirect the request to that port or IP.
+- Network Load Balancers are capable of handling millions of requests per second securely while maintaining ultra-low latencies. 
+- To create the network load balancer need to create the target groups and you can also create groups while creating the network LB
+- To create a network load balancer simply go to the path: EC2 > load balancing > create load balancer > network load balancer > create
+- Now follow the below steps to configure and create the load balancer
+  1. Give the name of a load balancer.
+  2. Keep the scheme and IP address type as it is
+  3. Keep Network mapping as it is and select all the zones in the mapping
+  4. In listener we can add different ports and based on that we can redirect the request to the target group but in this case, we keep only one 
+     listener TCP with port 80.
+  5. Create the target group as we have created in the application load
+  6. then select the target group which is created.
+  7. Create a load balancer.
+- Once it is done you can see in target group > targets are showing as unhealthy because we have used the CLB security group role 
+  in all the instances so need to remove that rule and update the rule for HTTP to access it from anywhere.
+- Once all instances come in a healthy state try to access the load balancer with its DNS
+- We can see that by refreshing multiple times it is sending the request on the same instance but the actual load is balancing but its response is so 
+  fast that we cannot see it.
+- So we will create one shell script and will hit 10000 requests and then you can see that it is making requests on different servers.

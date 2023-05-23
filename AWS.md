@@ -748,3 +748,20 @@ Important Note:  When we create the instance it will by default select the avail
     - Here we can add different conditions like host header, path, HTTP header, HTTP request method, query string, and source IP. In our case, we will 
       select the path and then give the value as /test/ and then select the action as forward to and select the target group and then click on the save
     - Here we can use the different use cases like platform=mobile, /API/, query string = search, etc.
+  
+  - How do Get a Client IP address on Application Server?
+    - When we access the instance directly then you can see in the log '/var/log/nginx/access.log' We are getting the IP of the client when the request is made in this case it is of my system IP as I made a request from my system.
+    - But when we made the request to the container through the load balancer we are getting the container's IP in the logs and not getting the client 
+      IP.  And to do so we need to add below lines into nginx.conf file which is located at /etc/nginx/ path.
+      log_format main 'new log -> $remote_addr - $remote_user [$time_local] "$request" '
+                        '$status $body_bytes_sent "$http_referer" '
+                        '"$http_user_agent" "$http_x_forwarded_for"';
+        access_log /var/log/nginx/access.log main;
+    - Here 'http_x_forwarded_for' is used to display the client's IP. Once it is done again check in the logs if the client IP is coming or not if we made the request on instance through the load balancer.
+    - As we have checked now client IP is coming while we made the request to instance through the load balancer. 
+    - there are different load_balancer attributes by which we can get the desired output log for example as of now attribute "X-Forwarded-For header" is selected as "append" hence we are getting client IP value but when we change it from "append" to "remove" the value will not come in the log.
+    
+      ![load_balancer_attribute](https://github.com/007chiragshah/AWS/assets/131476637/f48e6bc1-3cc7-4bf1-b5f6-7f93a827b632)
+
+    - As you can see in the image there are multiple attributes so need to study them then you can use them when needed.
+    - 

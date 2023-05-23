@@ -833,3 +833,53 @@ Important Note:  When we create the instance it will by default select the avail
 - We can see that by refreshing multiple times it is sending the request on the same instance but the actual load is balancing but its response is so 
   fast that we cannot see it.
 - So we will create one shell script and will hit 10000 requests and then you can see that it is making requests on different servers.
+
+***
+## AWS Launch Template - Auto Scaling Group ( ASG )
+### Why do we need Auto Scaling?
+- Suppose we are hosting one web application and we expected 1000 users at the start of the website so we designed our infra accordingly but after the 
+  website launch, we got the users around 1 lakh. So now what happens is that our server starts responding late and at one moment they will stop 
+  responding as the load increase.
+- There is also the possibility that it happens vice versa means we expected 1 lakh users and we build our infra accordingly and we get only 1k users so 
+  our money will be wasted.
+- So in such a scenario, auto-scaling comes into the picture what it does when the load is increased will increase the server capacity so our web 
+  application can easily take the load and when the users decrease it will decrease the server capacity accordingly. All the things will be done 
+  automatically.
+- There are so many live examples such as HotStar when there is Ind v/s Pak match the user's load is increased when there is not much interesting match 
+  the load will decrease, then online e-commerce sites like Flipkart, Amazon, etc. when there is a sale there is a high load on this application, and 
+  once the sale is over server load will decrease, the same as on the university website when there is any result announced the load is increased else 
+  there is not that much of a load.
+- These all are live examples and we have seen this in real-life examples.
+
+### Types of scaling
+1. Vertical Scaling
+2. Horizontal Scaling
+
+1. Vertical Scaling:
+   - Suppose we expected the 1k users so we have set up one t2.micro server. Now the load is increased so up to 1000 users t2.micro will handle but when 
+     the users are increasing we need to update the server capacity like its CPU core, RAM, HDD, etc. In short, we are resizing the server, and it's 
+     called vertical scaling.
+   - Use case - Like we are using a license-based OS so, in that case, we can only able to resize the server as per the load because if we will increase 
+                the server the license cost will be high. 
+              - Then it will be used in the database server.
+ 
+2. Horizontal Scaling:
+   - In horizontal scaling, as the load increases we will increase the number of server under the load balancer, and as the load decrease we will 
+     decrease the number of servers from the load balancer.
+
+- Now in the case of horizontal scaling AWS must know what the will be server configuration like its OS, Instance type, Network mapping, security group, 
+  etc. Because if AWS knows all these things then only it will create the server automatically.
+- To do so go to the path EC2 > Instances > Launch Template > Create new Launch template.
+- It will be the same as we are creating the instances so fill in all the details and click on the 'create new launch template'.
+- Now we have the requirement that anyhow our 1 server should be up and running.
+- So as in docker swarm orchestrator is managing all these things the same here Auto Scaling group will manage this thing.
+- So Simply go to the path: EC2 > Auto Scaling > Auto Scaling group > create Auto scaling group
+- Now to create a group follow the below steps (as of now will leave most thing default):
+  1. Give the name of auto-scaling
+  2. Select the template we have created and then click on the next.
+  3. In the network Keep VPC as it is and select all availability zones
+  4. 
+
+  
+
+   

@@ -30,4 +30,25 @@
      response in plain text, html, java script, json, css.
    - Here we selected path as /error and in response we have return in plain text "this is an error page" and save the rule.
    - Now try to access DNS/error it will display this error.
- 
+
+4. Network Load Balancer | Layer 4 Load Balancer
+- In this load balancer is also same, as here also we need to create target group and need to assign the traffic to that groups.
+- This load balancer is not smart as application load balancer as it does not have all the data.
+- This layer has only data of port and IP so it will redirect the request to that port or IP.
+- Network Load Balancers are capable of handling millions of requests per second securely while maintaining ultra-low latencies. 
+- To create the network load balancer need to create the target groups and you can also create group while creating the network LB
+- To create network load balancer simply go to the path: EC2 > load balancing > create load balancer > network load balancer > create
+- Now follow the below steps to configure and create load balancer
+  1. Give the name of load balancer.
+  2. Keep scheme and IP address type as it is
+  3. Keep Network mapping as it is and select all the zones in mapping
+  4. In listener we can add different ports and based on that we can redirect the request to target group but in this case we keep only one 
+     listener TCP with port 80.
+  5. Create the target group as we have created in application load
+  6. then select the target group which is created.
+  7. Create load balancer.
+- Once it done you can see in target group > targets are showing as unhealthy as because we have used the CLB security group role 
+  in all the instances so need to remove that rule and update the rule for HTTP to access it from anywhere.
+- Once all instances come in healthy state try to access load balancer with its DNS
+- We can see that by refreshing multiple times it is sending the request on the same instance.
+- 

@@ -836,6 +836,9 @@ Important Note:  When we create the instance it will by default select the avail
 
 ***
 ## AWS Launch Template - Auto Scaling Group ( ASG )
+- Take a note that instead of template we can launch the configuration under EC2 > Auto Scaling > Launch configuration.
+- It is same as the launch template but AWS is not recommended to use this and it recommend to use Launch Template.
+
 ### Why do we need Auto Scaling?
 - Suppose we are hosting one web application and we expected 1000 users at the start of the website so we designed our infra accordingly but after the 
   website launch, we got the users around 1 lakh. So now what happens is that our server starts responding late and at one moment they will stop 
@@ -878,8 +881,70 @@ Important Note:  When we create the instance it will by default select the avail
   1. Give the name of auto-scaling
   2. Select the template we have created and then click on the next.
   3. In the network Keep VPC as it is and select all availability zones
-  4. 
+  4. Keep Instance type requirements as its as now but we can override the template such as instance type, version, etc.
+  5. As of now we are not assigning it to any load balancer.
+  6. In health check we are providing Health check grace period it means after instance launch it will wait for this time period and after 
+     that it will check the instance health.
+  6. All the things keep as it is and click on the next
+  7. Here we need to configure the group size 
+     Desired Capacity  -- Means how many instances we want to stay up and running 24*7, it should be within the min, max limit
+     Minimum Capacity  and Maximum Capacity -- Means it is the limit of min and max
+  8. click on next > next > next > create auto scaling group
+- Now group is created and we have set the desired capacity 1 and currently we have not created any instance so it will crate instance 
+  automatically as we mentioned that 1 instance should be up and running.
+- Now when you change the desired capacity to 3 it will create more 2 instances automatically. It will not create instance in one zone if we 
+  selected the 2 availability zone it will create zones in that both zones so if one availability zone is not available we can still access 
+  the application.
+- This is how auto scaling group is working and once you delete the group the instances created with this group will also get deleted.
+- We can check all the activity logs in activity tab in Auto Scaling Group like instance creation, deletion, failure, etc.
 
-  
+### Auto Scaling in Action - How to Enable Automatic Scaling
+- Need to create template same as we have created just change is need to create new security group and allow http and ssh ports.
+- Once it done create the ASG group as it is er have created earlier
+- We can set the Auto scaling policy in 3 ways as below
+  1. Scheduled actions:
+     - Scheduled scaling helps you schedule capacity ahead of anticipated load. Like you know when the load is going to increase so can plan 
+       ahead of it. For example if i have e-commerce site than i know i have load when there is sale, then if i have OTT platform i know 
+       when any a most waited series come i have extreme load so in such cases we can schedule the auto scaling.
+     - To create a scheduled scaling action, you specify the start time when the scaling action should take effect, and the new minimum, 
+       maximum, and desired sizes for the scaling action.
+     - At the specified time, Amazon EC2 Auto Scaling updates the group with the values for minimum, maximum, and desired size that you 
+       specified.
+     - You can specify the schedule for scaling one time only or provide details for scaling on a recurring schedule.
+  2. Predictive scaling policies:
+     - Predictive scaling forecasts load based on your Auto Scaling group's history. It scales out the group in advance of forecasted load, 
+       so that new instances are ready to serve when the load arrives.
+     - Predictive scaling works with CPU utilization, network in/out traffic, the request count to an Application Load Balancer target 
+       group, and custom metrics.
+     - You can use predictive scaling to improve availability for applications whose workloads have predictable daily or weekly cycles.
+  3. Dynamic scaling policies:
+     - There are 3 type of Policy:
+       1. Simple Scaling Policy: 
+          - With Simple scaling, you must create alarms in Amazon Cloud Watch
+          - In this policy we simple need to mention the policy name
+          - Then need to set cloud watch alarm means we can set that when our cpu utilization increased more than 50% we want to add one 
+            instance. so cloud watch alarm will check CPU utilization continuously and increase the server when load increase and remove the 
+            server when load decrease.
+          - Then we can mention the action based on cloud watch alarm add, remove or set and in this we set with percentage also like if CPU 
+            utilization increase 10% then add 1 instance etc.
+       2. Step Scaling Policy:
+          - With step scaling you must create alarms in Amazon CloudWatch, and then define two policies, one for scaling out and the other 
+            for scaling in.
+          - Step scaling can make bigger or smaller size adjustments based on the metric value, while simple scaling always makes the same 
+            size adjustment.
+          - The configuration is same as Simple Scaling Policy just difference is we can add the different steps.
+       3. Target Tracking Policy:
+          - When you create a target tracking scaling policy, Amazon EC2 Auto Scaling automatically increases and decreases capacity in 
+            response to varying usage levels.
+          - We can configure it as below:
+          - Give the policy name.
+          - Select the Metric Type, in our case we will take Average CPU Utilization.
+          - Mention the target value, for example we mentioned 40 so when our CPU utilization increased more than 40% it will add one 
+            instance. Take a note it will count average CPU utilization.
+          - Instances need , in this we need to mention the time after how much time this instance will get include in metric as it is 
+            working on average CPU so metric also read the CPU utilization for this instance. Then click on create
 
-   
+- Here we have created Dynamic scaling policies as in predictive we need the data and in schedule we need to set fix schedule, and in 
+  Dynamic scaling policies we have used Target Tracking Policy as in other 2 we need to configure the cloud watch alarm as this is yet 
+  pending.
+- Now we will increase the load on CPU manually by using 'stress -c 5' command

@@ -932,19 +932,28 @@ Important Note:  When we create the instance it will by default select the avail
             for scaling in.
           - Step scaling can make bigger or smaller size adjustments based on the metric value, while simple scaling always makes the same 
             size adjustment.
-          - The configuration is same as Simple Scaling Policy just difference is we can add the different steps.
+          - The configuration is the same as Simple Scaling Policy just difference is we can add different steps.
        3. Target Tracking Policy:
           - When you create a target tracking scaling policy, Amazon EC2 Auto Scaling automatically increases and decreases capacity in 
             response to varying usage levels.
           - We can configure it as below:
           - Give the policy name.
           - Select the Metric Type, in our case we will take Average CPU Utilization.
-          - Mention the target value, for example we mentioned 40 so when our CPU utilization increased more than 40% it will add one 
-            instance. Take a note it will count average CPU utilization.
-          - Instances need , in this we need to mention the time after how much time this instance will get include in metric as it is 
+          - Mention the target value, for example, we mentioned 40 so when our CPU utilization increased by more than 40% it will add one 
+            instance. Take note it will count average CPU utilization.
+          - Instances need, in this, we need to mention the time after how much time this instance will get included in metric as it is 
             working on average CPU so metric also read the CPU utilization for this instance. Then click on create
 
-- Here we have created Dynamic scaling policies as in predictive we need the data and in schedule we need to set fix schedule, and in 
-  Dynamic scaling policies we have used Target Tracking Policy as in other 2 we need to configure the cloud watch alarm as this is yet 
-  pending.
-- Now we will increase the load on CPU manually by using 'stress -c 5' command
+- Here we have created Dynamic scaling policies as in predictive we need the data and in schedule, we need to set fix schedule and dynamic scaling 
+  policies we have used Target Tracking Policy as in the other 2 we need to configure the cloud watch alarm as this is yet pending.
+- Now we will increase the load on CPU manually by using the 'stress -c 5' command
+- This will make CPU utilization 100% and after some time according to our value which is 40%, it will add  2 more instances.
+- Same we can verify in the activity log by going to path EC2 > Auto Scaling > Select the ASG > and go into activity.
+- Now we have decreased the CPU load by terminating the stress command and we will wait to terminate the instances as the load is decreased.
+- But after some time instead of decreasing the instance one more instance got added because our cool-down time is less.
+- Now cool-down time means Changing the amount of time after a simple scaling activity completes before another scaling activity initiated by simple 
+  scaling policies can start. You can configure the length of time based on your instance startup time or other application needs. the Cooldown periods 
+  help to prevent Amazon EC2 Auto Scaling from launching or terminating additional instances before the 
+  effects of previous 
+  activities are visible. We can edit cool down time in advance setting of ASG.
+- 

@@ -946,14 +946,35 @@ Important Note:  When we create the instance it will by default select the avail
 
 - Here we have created Dynamic scaling policies as in predictive we need the data and in schedule, we need to set fix schedule and dynamic scaling 
   policies we have used Target Tracking Policy as in the other 2 we need to configure the cloud watch alarm as this is yet pending.
-- Now we will increase the load on CPU manually by using the 'stress -c 5' command
+- Now we will increase the load on CPU manually by using the 'stress -c 5' command.
 - This will make CPU utilization 100% and after some time according to our value which is 40%, it will add  2 more instances.
 - Same we can verify in the activity log by going to path EC2 > Auto Scaling > Select the ASG > and go into activity.
 - Now we have decreased the CPU load by terminating the stress command and we will wait to terminate the instances as the load is decreased.
 - But after some time instead of decreasing the instance one more instance got added because our cool-down time is less.
 - Now cool-down time means Changing the amount of time after a simple scaling activity completes before another scaling activity initiated by simple 
   scaling policies can start. You can configure the length of time based on your instance startup time or other application needs. the Cooldown periods 
-  help to prevent Amazon EC2 Auto Scaling from launching or terminating additional instances before the 
-  effects of previous 
-  activities are visible. We can edit cool down time in advance setting of ASG.
-- 
+  help to prevent Amazon EC2 Auto Scaling from launching or terminating additional instances before the effects of previous activities are visible. We 
+  can edit cool-down time in an advanced setting of ASG.
+- Behind the scene, there is a cloud watch is working to generate the alarm we have set the threshold value for CPU 40% so the cloud watch continuously 
+  watching it and once it crossed the threshold value it generates the alarm and our instance got created and same when the load decreases it again 
+  generate the alarm.  Same you verify by going to cloud watch > Alarms.
+
+### Auto Scaling with Load Balancer
+- In this, we will create the ASG with the earlier created template and if the template is not created you can create the template as we have created 
+  earlier.
+- Then Created ASG as we created earlier only difference is this time we will make some configuration in the load balancer section as below:
+  - First, we got the option No LB/ Existing LB/ Create new LB so as we don't have existing LB we will select Create New LB.
+  - There we will get options for Application LB / Network LB, so we will go with the Application LB
+  - Then the LB name comes automatically, you can modify the name if you want
+  - Then In the LB scheme we will get Internal / internet facing, so we will select internet facing as we want to access from the internet.
+  - Then VPC keeps it as it is and will select the HTTP port, and in the target group, as we don't have an existing target group will select Create 
+    target group, it will create the target group.
+  - Then we can select the health check EC2 / ELB so we will keep EC2 as it is  and then click on next
+  - On the next page for size only change the max size to 10 and desired 2.
+  - Then in scaling we can scaling policy optional and manually change the desired or we can select the target policy as we have discussed earlier and 
+    manually will increase the CPU load, so will select the Target tracking scaling policy.
+  - Then click on next > next > next > create ASG.
+- Now run the command 'stress -c 3' on both instances as it is taking average load and then wait for some time it will create more instances and then add 
+  them under your load balancer.
+- Then again check with the LB DNS and see how our traffic will go to all 4 instances in which 2 are newly created instances.  
+- Then stop the command on both instances and after some time instance will get deleted and again traffic will go only on those 2 instances.

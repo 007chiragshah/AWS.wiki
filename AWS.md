@@ -1053,12 +1053,16 @@ Important Note:  When we create the instance it will by default select the avail
   6. As now uncheck the Users must 'create a new password at the next sign-in' as we don't want to change the password.
   7. As of now we are not giving any permission so just click next and then click on create user.
 - Once the user is created there will prompt with user details so you directly mail the details to user or you can copy the details and login
+- In user list on top right side you can see the region 
 - You can log in 2 ways first using the URL given in that prompt and entering the username and password
 - Another way is open the console URL select the IAM user and provide the account number which will 8 digits of starting URL 
   'https://092720658756.signin.aws.amazon.com/console' and then enter the username and password.
-- Once login go in the EC2 service you will see an error as 'API Error' and now go into instances it will show the message as 'You are not 
-  authorised to perform this operation.'
+- Once login go in to the EC2 service you will see an error as 'API Error' and now go into instances it will show the message as 'You are not 
+  authorized to perform this operation.'
 - So we can check any service as we haven't give any permission it will show the error.
+
+***
+
 - Now we will give the permission for EC2 for that go into IAM > users > select the user > click on user name > permission > Add permission
 - In that select the attached policy directly where you will find all the created policy for all service so we will search for EC2 and will 
   select the policy name as "AmazonEC2FullAccess".
@@ -1084,12 +1088,61 @@ Important Note:  When we create the instance it will by default select the avail
   when the user will login he needs to change the password so the password details will only have with that user only. And same we can 
   verify in the user group 
 - we can see the user 1 against admin group as we have added only 1 user in that group.
-- Now create the another group with EC2 rights.
+- Now create another group with EC2 rights.
 - Now create one more user and assign that user to both the groups Admin, and developer so this way we can see that we can add one user to 
   multiple groups.
 - Now check the user permission and we can see user has the permission of both the group and also in user list we can see both groups name 
-  in Groups field.
-- Now We can also copy the permission of existing user, while we create the user then that time instead of selection policy or group choose 
-  the option COPY permission and in that which you will choose that users permission will be copied to this user and if we select the user 
+  in the Groups field.
+- Now We can also copy the permission of existing users, while we create the user then that time instead of selection policy or group choose 
+  the option COPY permission, and in that, you will choose that users permission will be copied to this user and if we select the user 
   who is added in any group so this user will also be added in that group and will inheritance that groups permission.
 
+### AWS IAM Service - Password Policy
+- Why we need a password policy because if your admin user's password gets to lick and the admin user has all the access to your account then that 
+  password might be used for hacking and might be hackers can delete your instances and make your website down or else they can create highly costed 
+  instances.
+- So we need to use the password policy to keep our account safe.
+- Go to the IAM > Access Management > Account setting > Password policy > Edit
+- So there are multiple policies for password strength and other requirements.
+- So You can set the policy as per your choice and click on the save changes.
+
+### AWS Multi-Factor Authentication (MFA)
+- First, we will assign two-factor authentication for the root user.
+- Go to the IAM > security credential > Multi-Factor authentication > Assign MFA
+- Give the device name, and select the MFA device (As we don't have other devices except for mobile) so we will choose the authenticator app
+- Then click on the next, here we can see multiple supported apps we will download Google authenticator on Mobile, and here click on QR code in step 2
+- Download the Google Authenticator on mobile and open the app > click on add code > Scan QR code
+- Once you scan the QR you will get 2 codes in that app enter that in step 3 and click on Add MFA
+- You can see your MFA is getting added and same you can see in the list.
+- Now log out from your account and log in again then it will ask for MFA code.
+- when you want to disable this you can simply go to the same path and select the created MFA and click on the remove.
+- Same way you can create the MFA for IAM users, go to IAM > Users > select the user > Security Credential > Assign MFA
+
+***
+## How to use AWS CLI - AWS Configure - How to Create AWS Instance Using CLI
+- To access the AWS from cLI follow the below steps:
+  1. Create one user Without giving a password and add it to the Admin group which has all rights of the AWS.
+  2. Then select the user > Security credential > Create Access Key > Select Command line interface > mark on the check box at last  > Next > Create 
+     access Key > Download the .csv file > Done
+  3. Download the AWS CLI from the link - https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html as per your OS type
+  4. Once it downloads install the app by just clicking the next > next > next > Finish
+  5. To check if it is properly installed or not open CMD and type the command 'AWS --version' if it gives the proper output then okay otherwise 
+     troubleshoot the issue
+  6. Then In CMD to login to AWS type the command 'AWS configure'
+  7. It will ask for the access key ID and secret access  key so open that file which we have downloaded with text editor format
+  8. Then it will ask for the default region and output format simply press enter for both and you are successfully login to AWS CLI
+- Now you can able to create the instance, view the instance, and able to do all the things with CLI
+- Now to check the commands we can simply run the AWS --help it will list out all the services and other things
+- In service list we will find the EC2 so to check Ec2 related commands run 'aws EC2 -- help'
+- Here we will find options that we want to check so by this type we can perform the various operations
+- We can check the instance by  using the command 'aws ec2 describe-instances --region ap-south-1'  here we must need to mention the region  name
+- It will list out all the details of the instance
+- now we will try to create one instance with CLI
+  - We run the command 'aws ec2 help' to get the different commands with CLI for EC2
+  - We will find the command run instance, now we know we need the image, instance type and region to create the instance.
+  - Now we got the command for instance run but how to pass other values so to check that run 'aws ec2 run-instances help'
+  - so we got how to pass those value which is as --image-id, --instance-type, --region so we will pass this with the command
+  - Now we know the instance type is t2.micro, the region is ap-south-1, and the image id we will take from the existing region from the AWS console.
+  - So now the whole command will become as below
+    - aws ec2  run-instances --image-id=ami-0f5ee92e2d63afc18 --instance-type=t2.micro --region=ap-south-1
+  - Now you can verify the same on AWS console our one instance will be ready.

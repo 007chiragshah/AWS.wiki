@@ -1,4 +1,4 @@
-## Traditional vs Cloud Computiing
+## Traditional vs Cloud Computing
 
 ### Traditional
 - Suppose we have to make one website and for that, we need to rent or buy one server then we need storage for that server so generally in earlier days 
@@ -124,6 +124,8 @@
 - So if you want single-digit latency then you need to choose the local zone which is nearest to you.
 
 ***
+# EC2 Service
+
 ## EC2 Instance Creation in AWS
 - This is the most important and widely used service.
 - EC2 stands for Elastic Compute Cloud.
@@ -978,3 +980,42 @@ Important Note:  When we create the instance it will by default select the avail
   them under your load balancer.
 - Then again check with the LB DNS and see how our traffic will go to all 4 instances in which 2 are newly created instances.  
 - Then stop the command on both instances and after some time instance will get deleted and again traffic will go only on those 2 instances.
+
+***
+## 
+- When we create the instance there are some features in an advanced setting so we will discuss about that.
+- Shutdown Behaviour:
+  - In this, we will get the option either stop or terminate means when we are doing instance shutdown then the instance should be stopped or terminated 
+    , and the difference between stop and terminate is when we select to stop it will stop the instance when we perform the terminate action on the 
+    instance, and later on we can able to start the same instance but if we select terminate then it will terminate means delete the instance when we 
+    perform terminate the action. So we will select the Stop option.
+  - The instance behavior when an OS-level shutdown is performed. Instances can be either terminated or stopped. If no value is specified the value of 
+    the source template will still be used. If the template value is not specified then the default API value will be used.
+- Stop - Hibernate behavior:
+  - There is a difference between stop and hibernate, if we stop any instance and start again then it will start from scratch and all the data in RAM 
+    will be lost but in case of hibernation the RAM data will be stored in the root volume, and then start again the data will again be moved to RAM so 
+    it will start when we leave at the time of hibernation.
+  - Hibernation stops your instance and saves the contents of the instance’s RAM to the root volume. You cannot enable hibernation after launch. If no 
+    value is specified the value of the source template will still be used. If the template value is not specified then the default API value will be 
+    used.
+- Termination protection:
+  - If enabled, the instance cannot be terminated using the console, API, or CLI until termination protection is disabled.
+- Stop Protection:
+  - You can protect instances from being accidentally stopped. Once enabled, you won't be able to stop this instance via the API or the AWS Management 
+    Console until stop protection has been disabled.
+
+***
+## How to create Reserve Instance - How to attach multiple NIC
+###  How to attach multiple NIC (Network interface card)
+- When we create the instance there is only one NIC is attached but we can attach the multiple NICs to a single instance.
+- To do so go to the path: EC2 > Network Interfaces
+- Click on Create a Network interface
+- Give the name for the network interface
+- You can select IP auto-assign/ or you can select to give custom IP, We will choose auto-assign
+- Then select the security group from the existing one and click on the Create network interface.
+- Once it is created you can select the interface > action  > attach > select the instance > attach
+- Once it done you can check simply go to EC2 > Instances > select the instance  > in Network tab
+- Or also you verify by connecting the instance run the command 'ifconfig' or 'ip -a' you will see there new network interface as eth1
+- Then detach that network interface and check again eth1 will be also removed.
+
+### How to create Reserve Instance

@@ -1056,6 +1056,40 @@ Important Note:  When we create the instance it will by default select the avail
 - You can log in 2 ways first using the URL given in that prompt and entering the username and password
 - Another way is open the console URL select the IAM user and provide the account number which will 8 digits of starting URL 
   'https://092720658756.signin.aws.amazon.com/console' and then enter the username and password.
+- Once login go in the EC2 service you will see an error as 'API Error' and now go into instances it will show the message as 'You are not 
+  authorised to perform this operation.'
+- So we can check any service as we haven't give any permission it will show the error.
+- Now we will give the permission for EC2 for that go into IAM > users > select the user > click on user name > permission > Add permission
+- In that select the attached policy directly where you will find all the created policy for all service so we will search for EC2 and will 
+  select the policy name as "AmazonEC2FullAccess".
+- click on next > add permission.
+- Now again login with the user chirag and check in EC2, you have all the rights same as root user but only for the EC2 service.
+- For other you will face the same error same verify by go into IAM service you will see the error "Access denied"
+- Now assign read only permission for IAM service to that user same way we have given above.
+- Now again go to the IAM service you can have read rights but when you try to create or modify something you will get the error.
+- Now create another user and now give the permission while creating the user, it is same as we have given the permission as above.
 
-
+### AWS IAM Service - Groups in AWS
+- To create the user group simply go to the path: IAM > Access Management > User Groups > create group
+- Now follow the below steps to create the group
+  - Give the name of the group
+  - you can choose the user you want to add in the group from existing user but in this case we will not choose
+  - Now select the policy you want to assign to that group  then click on the create group
+- Now again create the new user as we create earlier and this time we keep auto-password generate but here in permission we will choose 
+  option add user in group instead of attach policy directly.
+- So the user will be added in that group and have all the policies which we have applied on the group.
+- We can verify the same by going to user > Permission
+- Now we can see the group name in the user list against the user which we have added in the group and also one more permission is 
+  'IAMUserChangePassword' which is because while creating the user we have enable the option 'create a new password at the next sign-in' so 
+  when the user will login he needs to change the password so the password details will only have with that user only. And same we can 
+  verify in the user group 
+- we can see the user 1 against admin group as we have added only 1 user in that group.
+- Now create the another group with EC2 rights.
+- Now create one more user and assign that user to both the groups Admin, and developer so this way we can see that we can add one user to 
+  multiple groups.
+- Now check the user permission and we can see user has the permission of both the group and also in user list we can see both groups name 
+  in Groups field.
+- Now We can also copy the permission of existing user, while we create the user then that time instead of selection policy or group choose 
+  the option COPY permission and in that which you will choose that users permission will be copied to this user and if we select the user 
+  who is added in any group so this user will also be added in that group and will inheritance that groups permission.
 

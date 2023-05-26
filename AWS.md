@@ -1215,11 +1215,84 @@ Important Note:  When we create the instance it will by default select the avail
 - S3 is used to store the data and we can store infinite data in AWS.
 - This is an important service to learn.
 - We can use this service as a storage or a backup.
-- S3 provide the high reliability and faster transfer.
+- S3 provides high reliability and faster transfer.
 - We can also host the static website on S3
 - AWS will charge for the storage we have used and will also charge if we are sending the data outside and number of request we are getting 
   as by sending data outside and getting request AWS network will be used.
 - To store the data in S3 we need to create one folder and it will be called bucket in s3.
 - While creating the bucket AWs will ask for its name and we have to give the unique which is not created not in region but not created 
   globally.
+
+***
+## Create First S3 Bucket
+- To create the bucket simply go to the Amazon S3 > Bucket > Create a bucket
+- For now, we simply go with the default setting which we learn later, as of now we will just create the bucket.
+- Now need to provide a unique name for the bucket which was not used globally (See rules on this link - 
+   https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html)
+- Then keep all the settings as it is and click on Create a bucket.
+- Now we have Buckcet created so we can put any files into this bucket and in S3 it is known as an object.
+- We can upload the files/folder simply going into the bucket > object > click on upload
+- Now you can upload the files/folder by clicking on add file/add a folder or directly drag and drop and then click on the upload.
+- Now we have added one object in the bucket to open and select the object and you can see there is an option to open the file
+- When you go into that object you can see the object URL and when you try to open the object with URL you will get an error
+- We will see further how to resolve this issue and make your object public so whoever wants can access it with the URL, see the next topic.
+
+***
+## Public your Bucket Object | Policy Generator | Allow Object to Public
+- Now to make that object publically available do the following steps.
+- Simply go to the path S3 > Bucket > Go into created bucket > select the object > Permission 
+- Now Edit into Block Public Access > uncheck all public access > click on the Save Changes
+- Now in bucker policy need to write the bucket policy but if you don't know how to write then click on edit and before edit copy the ARN
+- click on policy generator > Select policy type 'S3 bucket policy' > select allow in effect > In principle we need to mention whom we are allowing, as 
+  we are allowing to everyone mention * > Select Action 'Get Object' > Paste the ARN which we have copied > Click on Add statement > Generate Policy
+- Copy that policy and paste it into Bucket policy.
+- Click on save but we will get an error as we have not mentioned the resource, so in policy, you can see the resource line in that after arn complete 
+  add/* it means we are allowing for all the resources.
+- now click on save and try to access the object from URL.
+- Now add another object and try to access it with URL and it is successfully accessed
+
+***
+## S3 Object Properties
+- When you go into the object you will find the different properties of the object.
+- Such as Owner, S3 URL, AWS region, ARN, Last Modified, Size, Entity Tag (will learn later), Type, Object URL, Key (means Image name)
+- In this section, we will see only some basic properties, others will learn on next upcoming topics.
+- The above mentioned properties you can easily get the work from the name of the property.
+- Another is Tag, It is used when we want to configure some objects that will be deleted after 7 days so we can use the tag as a filter like deleting all 
+  the objects after 7 days which has the tag temporarily. We can give the tag while uploading the object
+- Metadata, - When you upload any object there will be metadata always with that object. Users can also able to add metadata and while you add metadata 
+  it will give two options system-defined metadata and user-defined metadata. You can also add the metadata while uploading the object.
+- Now we will upload one more object with tag and metadata, now check its key name it is the name of an object.
+- Now click on 'Add Folder' and add the folder name test, you can keep any name.
+- Now under that upload the same object and check its key it is 'test/object_name'.
+- Now if we create another folder under test as chirag and then upload the same image then its key will be test/chirag/object_name
+- Now take note that there is not any folder structure in S3 but its GUI is designed as its giving folder option but we can call it prefix of the object.
+- For example, if we have added an object under test and then upload any object in that then this test is the prefix of that object.
+- Same as if we have added a sub-folder under test say folder name chirag and now uploaded object in that then test/chirag will be prefix of that object.
+
+***
+## S3 Versioning - What is Versioning - Prevent a Object from Deletion
+###  Now why we need  versioning ?
+- Suppose you have uploaded one file name 1.txt in S3, then after some day with modification in same file you have uploaded it again with same name. So 
+  the older file will be replaced with the new file. Again you didi the same thing after some days.
+- Now after some days i want the file which we have uploaded secondtime but as our older files got replaced with the new files we do not have that data.
+- In that case Versoning comes into the picture, yes you can upload the file with some unique name but here is case of same file naming.
+- So to prevent an object to get replaced with the new one we need to do the versioning.
+
+### What is versioning ?
+- there is already one file at S3 now we have done some modificaation in that file meanse it is newer like for example we have added some extra features 
+  so it is the new version of file.
+- So in that case we need to maintain the versions like in which version we have released which features.
+- Like first file we have released with 1.0, then new file with new features we have released with 2.0, and so on. So the 1.0, and 2.0 are the different 
+  versions of same file.
+
+### How to enable version in AWS S3?
+- We can enable the version on the bucket level not on the object or folder level.
+- We can enable it while creating the bucker or also later on by edit the permission of the bucket.
+- Once you enable the bucket versioning you can see one toggle 'Show Version' which is by default in desable mode.
+- Now upload the 2,3 objects witht he same name.
+- once you upload and refresh the page you can see only 1 latest object but once you click on the show version and make it enable you can see all the 
+  versions of that objact and each has seperate version ID.
+- Now one question that as we have uploaded all the object with same name so its key will same but AWs is working key with version ID and version ID will 
+  be unique for all.
+- Remember one thing that you not charge for the latest object  but as it is storing all your older files too so AWS wil charge you accordingly.
 - 

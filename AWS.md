@@ -1146,3 +1146,20 @@ Important Note:  When we create the instance it will by default select the avail
   - So now the whole command will become as below
     - aws ec2  run-instances --image-id=ami-0f5ee92e2d63afc18 --instance-type=t2.micro --region=ap-south-1
   - Now you can verify the same on AWS console our one instance will be ready.
+- To downloadAWS cLI on linux will be the same URL as mentioned above.
+
+### Handle Multiple Accounts
+- We can log in with multiple accounts on CLI but we need an access key for each as we can acess new accounts with the same access key which is already used but best practice is used different keys for different account.
+- So create 2 users in IAM and create the access key for that users.
+- Now go to the CLI and run the command 'AWS configure --profile account_name' #here you can keep any account name
+- When you press enter it will ask for the access keys and in the region also enter different region to check if the same user working in all regions.
+- Same way configure the different accounts.
+- Now run the command 'aws describe instances and it will list out the instances from first account we have set as this account is set default.
+- You can check which account is set default with command 'aws configure list-profiles'
+- You can also change the default account with the command 'set AWS_DEFAULT_PROFILE=profile_name'
+- If you want to see ec2 instances of another account then need to run the command: 'aws ec2 describe-instances --profile=profile_name'
+- If you have not set the region for that profile at the time on configure then you need to provide region value too with the command
+
+***
+## What are AWS Roles & How to use AWS CLI without Access Id and Secret key
+- 

@@ -1212,3 +1212,14 @@ Important Note:  When we create the instance it will by default select the avail
 
 ***
 # Introduction to Amazon Simple Storage Service (S3) 
+- S3 is used to store the data and we can store infinite data in AWS.
+- This is an important service to learn.
+- We can use this service as a storage or a backup.
+- S3 provide the high reliability and faster transfer.
+- We can also host the static website on S3
+- AWS will charge for the storage we have used and will also charge if we are sending the data outside and number of request we are getting 
+  as by sending data outside and getting request AWS network will be used.
+- To store the data in S3 we need to create one folder and it will be called bucket in s3.
+- While creating the bucket AWs will ask for its name and we have to give the unique which is not created not in region but not created 
+  globally.
+- 

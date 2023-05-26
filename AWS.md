@@ -1162,4 +1162,53 @@ Important Note:  When we create the instance it will by default select the avail
 
 ***
 ## What are AWS Roles & How to use AWS CLI without Access Id and Secret key
-- 
+- Why we need AWS roles?
+  - When we create any user with access key and configure it in AWS instance then that credentials will be saved in .aws folder in /root 
+    directory so we only need to provide the access key only once. To verify that delete that .aws folder and try again.
+  - But now issue is if someone got the access of that instance then our access key is not safe so it is not practically good idea to store 
+    the access keys in the instance.
+  - So to overcome that IAM role comes into the picture.
+- We can assign the role to EC2 instance that and same role we will assign to that user so when we login with cli it will not ask for the 
+  access keys.
+- We can configure the IAM role to not only EC2 instance but also Lambda functions or other services.
+- Now to create an IAM role follow the below steps:
+  1. Go to the path: IAM > Roles > create role
+  2. In Trusted entity type select the AWS service and EC2 as we are assigning the role to EC2 service
+  3. click on the next
+  4. Select the policy and click on the next
+  5. Give the name of the role and click on the create user
+- Still we face the issue to configure AWS cli without access key because we have not assign the IAM role to EC2 instance in which we are    
+  doing the configuration.
+- To do so go to the path: EC2 > Instances > select the instance > Action > Security > Modify IAM role > select the role > update IAM role
+- Now try again and we are able to access that account without access keys but remember as we have done only for EC2 so only EC2 command 
+  will run without access keys.
+
+***
+## What/Why is CloudShell || IAM - Access Advisor || IAM - Credential
+### What/Why is CloudShell 
+- We can run cloud shell from go to instances and there is on top right side before bell icon cloud shell icon is given
+- It is used when we have to work on AWS CLI as there are some features that only can be run on AWS CLI but for that on other tool like own 
+  linux OS or on windows we need to install the AWS cLI then need to create the access key and assign the IAM role is only to work for 
+  sometime.
+- So to avoid that we can work on the cloud shell and on cloud shell AWS CLI is by default installed.
+- Whichever region we have select AWS CLI by default work on that region.
+- So cloud shell is the best option when you need to work for sometime on AWS CLI.
+
+### IAM - Access Advisor
+- We can see the IAM Access Advisor on path IAM > User > select the user > Access Advisor
+- There we can see that user has accessed which services.
+- Now we have one question how it is helpful so as a AWS admin we need to give the least permissions to the user now suppose we have given 
+  the EC2 full access to the user and when we check this access advisor and see that he has not using all the EC2 features so we can remove   
+  that not used features or services or we can ask user that if he is not using so why he has request for that.
+- Same we can verify in the case of User Group, there we will find that which user has accessed which service and same validate as we have 
+  done in case of user.
+
+### IAM - Credential
+- We can download the credential report from IAM > Credential report > download credential report
+- In that we have all the details of User like ID, creation time, password, has access key or not, when last access key used, MFA activated 
+  or not, last when password changed, etc.
+- So as a AWS admin if i want to mail some users which has not enabled the MFA so i can find the details from report And also find the many 
+  more details as needed.
+
+***
+# Introduction to Amazon Simple Storage Service (S3) 

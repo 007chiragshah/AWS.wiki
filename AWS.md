@@ -1417,4 +1417,40 @@ Important Note:  When we create the instance it will by default select the avail
 - We will see SRR
 - For this first, we need to create 2 buckets one is the main bucket, and the other will replica bucket.
 - To enable the replicas versioning should be enabled of both the buckets.
+- now go into the main bucket > management
+- Now will get understanding of each field
+  1. Enter the rule name
+  2. Status: It should be enable once it created
+  3. Source bucket will our main bucket by default
+  4. Rule Scope:
+     - Now here we have two option: 1. Limit the scope of this rule using one or more filter, and 2. Apply to all objects in the bucket
+     - when you select the first option it will ask you to add more filters and in that filter you need to add prefix or say folder name so object which 
+       are uploaded under that folder/prefix that only be replicated.
+     - An as per second object, it works the same its name means all the objects under that bucket will be replicated.
+     - In our case we will choose 2nd option.
+  5. Destination:
+     - Here we got 2 options again: 1. Choose a bucket in this account, and 2. Specify a bucket in another account
+     - So when we chose the first option we need to provide the bucket name only in which we need to make the replication as the account is same
+     - And when we chose the second option We need to provide the account ID of that account and its bucket name on which we need to make replicas and we 
+       also make destination bucket owner means the objects in the source bucket will be owned by the destination bucket owner.
+     - In our case we will chose the 1st option.
+   6. Now in IAM role we can choose from existing IAM role/create new role or we can directly enter the ARN of IAM role.
+   7. Encryption:
+      - Sometime we want to keep the data with 2 different algorithm at two different places in that case we can enable this option.
+      - In our case we will keep it disable
+   8. Now destination storage class and Additional replicas option keep as it is and click on the save.
+   9. When you clicked on the save there will be one prompt that will ask for if you want to make replicas of existing objects or not. if we choose yes 
+      then we need to run the Batch Operation job once to make the replicas. So in our case we will choose no and click on the submit.
+- Now our replication rule configured successfully. Upload one object in main bucket and check if it is getting replicated in replica bucket or not.
+- As we have checked its replicated now check version ID of image in main bucket and replica bucket it is the same so when you replica your object its 
+  version id also get replicated.
+- Now disable the versioning and delete the object and check in replica bucket if it also got deleted or not. So when we check in replica bucket it is 
+  not get deleted as we have configured replicas on delete.
+- To do so go into main bucket > Management > edit rule > Additional replicas option > check the box Delete marker replication > click on save.
+- As we have learn in versioning that if we disable the versioning and then delete any object in actual it is not deleted just delete marker came on that 
+  object so now enable the versioning and remove the delete marker and then again disable the versioning and now delete the device and then check in 
+  replica bucket there is also delete marker get replicated.
+
+***
+## Configure Logging in S3 Bucket
 - 

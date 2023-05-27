@@ -1392,10 +1392,29 @@ Important Note:  When we create the instance it will by default select the avail
      4. To do with TA we need to set the addressing style to virtual
      5. aws configure set s3.addressing_style virtual     -- To set the virtual addressing style
      6. aws s3 cp 1.jpg s3://chirag-bbucket --endpoint-url  https://s3-accelerate.amazonaws.com    -- to upload with TA
-     7. Here note that we need to pass URL as https://s3-accelerate.amazonaws.com and we go the URL "chirag-bbucket.s3- 
-        accelerate.amazonaws.com" but we removed bucket name as we are already mentioning the bucket and replacing it with https://
-- Once TA got enabled we can verify the speed difference on below URL
+     7. Here note that we need to pass the URL as https://s3-accelerate.amazonaws.com and we go the URL "chirag-bbucket.s3- 
+        accelerate.amazonaws.com" but we removed the bucket name as we are already mentioning the bucket and replacing it with https://
+- Once TA got enabled we can verify the speed difference on the below URL
    https://s3-accelerate-speedtest.s3-accelerate.amazonaws.com/en/accelerate-speed-comparsion.html
-- for some transfer we also get slow speed
+- for some transfers, we also get a slow speed
 ***
-## 
+## Same/Cross Region Replication - What is SRR/CRR - Use of SRR/CRR?
+- when we create any bucket we are selecting the region, then you are just uploading the object but AWS by default making it replicas on other 
+  availability zones so if is their any effect on any one availability zone even though your image will be safe and will be highly available even though 
+  we have not enabled any replicas.
+- Now suppose you want that object will be replicated in the region then it might be the same region or cross-region if it is in the same region it will 
+  be called same-region replication (SRR) and if it another region then it will be called cross-region replication (CRR).
+
+### Why do we need SRR/CRR
+- Now as we copy these objects in another region then in that region it is also available for the other 3 availability zones by default so what we need 
+  to make this many replicas.
+- So the answer is some companies have customers from different regions or countries so if they copy the data in different regions so it will be highly 
+  available for their customer, data transfer is also sped up.
+- Some companies want objects to be available after 500 km.
+- Some times 
+
+### How to achieve SRR/CRR?
+- We will see SRR
+- For this first, we need to create 2 buckets one is the main bucket, and the other will replica bucket.
+- To enable the replicas versioning should be enabled of both the buckets.
+- 

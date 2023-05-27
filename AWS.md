@@ -1282,17 +1282,35 @@ Important Note:  When we create the instance it will by default select the avail
 - there is already one file at S3 now we have done some modificaation in that file meanse it is newer like for example we have added some extra features 
   so it is the new version of file.
 - So in that case we need to maintain the versions like in which version we have released which features.
-- Like first file we have released with 1.0, then new file with new features we have released with 2.0, and so on. So the 1.0, and 2.0 are the different 
-  versions of same file.
+- Like the first file we have released with 1.0, then a new file with new features we have released with 2.0, and so on. So 1.0, and 2.0 are the 
+  different versions of the same file.
 
-### How to enable version in AWS S3?
+### How to enable the version in AWS S3?
 - We can enable the version on the bucket level not on the object or folder level.
 - We can enable it while creating the bucker or also later on by edit the permission of the bucket.
 - Once you enable the bucket versioning you can see one toggle 'Show Version' which is by default in desable mode.
-- Now upload the 2,3 objects witht he same name.
+- Now upload the 2,3 objects with the same name.
 - once you upload and refresh the page you can see only 1 latest object but once you click on the show version and make it enable you can see all the 
-  versions of that objact and each has seperate version ID.
-- Now one question that as we have uploaded all the object with same name so its key will same but AWs is working key with version ID and version ID will 
-  be unique for all.
-- Remember one thing that you not charge for the latest object  but as it is storing all your older files too so AWS wil charge you accordingly.
+  versions of that object and each has separate version ID.
+- Now one question as we have uploaded all the objects with the same name so its key will same but AWs is a working key with version ID and the version 
+  ID will be unique for all.
+- Remember one thing you do not charge for the latest object but as it is storing all your older files too so AWS wil charge you accordingly.
+- One more thing to remember is versioning is only available for those objects which are uploaded after the version is enabled before that whose files 
+  are uploaded for that versions are not available.
+- Now disable the 'show version' and delete one file so you can see that file is now not showing in the bucket.
+- But there is one more feature is there in versioning that you can retrieve the deleted file.
+- once you delete the file click on 'show version' and enable that toggle.
+- Now you can see your files are there just one delete marker above that files hence you are not able to see that file in bucket list withot 'show 
+  version' enable.
+- Now to retrieve this file select the delete marker and delete it permanently.
+- So again your object becomes available in the bucket list without 'show version' enable.
+- Now if you want to delete the files permanently then enable the 'show version' and select the files and delete it permanently.
+- Now one more thing to remember that once the version is enabled you cannot disable it instead of disable you just suspend it.
+- Once you suspend the versioning the file which are uploaded before suspension has their version as it is and its feature but for the objects you will 
+  upload after suspension there are no versions available for those objects and once you delete the objects which are uploaded before the version enable 
+  and after version suspension, they will directly get deleted permanently.
+
+***
+## Host Static Website in S3
+- Here we can only host the website which is static and not doing any data processing at the server side.
 - 

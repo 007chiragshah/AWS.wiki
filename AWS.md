@@ -1441,16 +1441,31 @@ Important Note:  When we create the instance it will by default select the avail
    8. Now destination storage class and Additional replicas option keep as it is and click on the save.
    9. When you clicked on the save there will be one prompt that will ask for if you want to make replicas of existing objects or not. if we choose yes 
       then we need to run the Batch Operation job once to make the replicas. So in our case we will choose no and click on the submit.
-- Now our replication rule configured successfully. Upload one object in main bucket and check if it is getting replicated in replica bucket or not.
+- Now our replication rule is configured successfully. Upload one object in main bucket and check if it is getting replicated in replica bucket or not.
 - As we have checked its replicated now check version ID of image in main bucket and replica bucket it is the same so when you replica your object its 
   version id also get replicated.
 - Now disable the versioning and delete the object and check in replica bucket if it also got deleted or not. So when we check in replica bucket it is 
   not get deleted as we have configured replicas on delete.
 - To do so go into main bucket > Management > edit rule > Additional replicas option > check the box Delete marker replication > click on save.
 - As we have learn in versioning that if we disable the versioning and then delete any object in actual it is not deleted just delete marker came on that 
-  object so now enable the versioning and remove the delete marker and then again disable the versioning and now delete the device and then check in 
-  replica bucket there is also delete marker get replicated.
+  object so now enable the versioning and remove the delete marker and then again disable the versioning and now delete the device and then check-in 
+  replica bucket there is also a delete marker get replicated.
 
 ***
 ## Configure Logging in S3 Bucket
-- 
+- Now we want that logs like which user has done what activity like uploading the object, accessing the object, removing the object, which object 
+  accessed more, etc.
+- We can see all these logs by configuring the logging and we can download the report of these logs.
+- To do this we need to create 2 buckets one for storing logs and one for storing the object and make sure both buckets should be in the same region.
+- Now we have a question we can also able store the logs in the same bucket so why we created 2 buckets its because if we store the logs in the same 
+  bucket then if we upload the image it creates the logs and as the log creates it also one activity so it again updates the log and this loop will be 
+  continued and as log size increased we need to pay more.
+- So always remember one thing that instead of storing the logs in the same bucket always use a different bucket to store the logs of all the buckets.
+- Now we have created the 2 buckets, go into the main bucket > properties > server access logging > Enable > provide the target bucket in which we want 
+  to store the logs > save changes.
+- Now upload some objects in the main bucket and then check in log buckets whether logs are created or not.
+- Usually, it will take time to generate the logs, and once the log is generated open the logs and check. you can download these log files and also send 
+  them to various log tools for log analysis.
+
+***
+## AWS S3 - Storage Classes - Standard - Infrequent - Glacier

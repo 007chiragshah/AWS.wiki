@@ -1366,3 +1366,36 @@ Important Note:  When we create the instance it will by default select the avail
 - Here we only need to mention the prefix we need to redirect.
 - So by using this we can redirect so many things as per our requirements like Redirect after renaming a key prefix, Redirect requests for a 
   deleted folder to a page, Redirect for an HTTP error, etc.
+
+***
+## S3 Accelerated Transfer, How to Enable? How to Use Accelerated Transfer?
+- Create one bucket but make sure there will be no '.' in the bucket name.
+- Amazon S3 Transfer Acceleration can speed up content transfers to and from Amazon S3 by as much as 50-500% for long-distance transfer of 
+  larger objects.
+- Customers who have either web or mobile applications with widespread users or applications hosted far away from their S3 bucket can be 
+  experience long and variable upload and download speeds over the Internet.
+- 3 Transfer Acceleration (S3TA) reduces the variability in Internet routing, congestion and speeds that can affect transfers, and logically 
+  shortens the distance to S3 for remote applications.
+- S3TA improves transfer performance by routing traffic through Amazon CloudFront’s globally distributed Edge Locations and over AWS 
+  backbone networks, and by using network protocol optimizations. 
+- You can turn on S3TA with a few clicks in the S3 console.
+- To enable the S3TA go into bucket > property > transfer acceleration > edit > enable, once you enable you will get one end-point URL and 
+  by using which you can experience the transfer acceleration.
+- We cannot use the Transfer Acceleration in console for that we can use the SDKs and aws CLI.
+- How to do it with AWS CLI:
+   - Create one IAM user with access key
+   - login with that access key in AWS CLI
+   - Run below commands to upload files without TA and with TA
+     1. aws s3 ls   -- to list the bucket in that region
+     2. aws s3 cp 1.jpg s3://chirag-bbucket   -- To upload file without TA 
+     3. same you can verify in the bucket on the console
+     4. To do with TA we need to set the addressing style to virtual
+     5. aws configure set s3.addressing_style virtual     -- To set the virtual addressing style
+     6. aws s3 cp 1.jpg s3://chirag-bbucket --endpoint-url  https://s3-accelerate.amazonaws.com    -- to upload with TA
+     7. Here note that we need to pass URL as https://s3-accelerate.amazonaws.com and we go the URL "chirag-bbucket.s3- 
+        accelerate.amazonaws.com" but we removed bucket name as we are already mentioning the bucket and replacing it with https://
+- Once TA got enabled we can verify the speed difference on below URL
+   https://s3-accelerate-speedtest.s3-accelerate.amazonaws.com/en/accelerate-speed-comparsion.html
+- for some transfer we also get slow speed
+***
+## 

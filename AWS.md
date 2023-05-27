@@ -1313,4 +1313,56 @@ Important Note:  When we create the instance it will by default select the avail
 ***
 ## Host Static Website in S3
 - Here we can only host the website which is static and not doing any data processing at the server side.
-- 
+- create one bucket and while creating bucket un-check the block public access.
+- Once done upload one index.html file in that bucket, also we have only removed the blockage from public access but we also need to 
+  generate the policy so generate the same policy which we have done earlier.
+-  Now we need to enable the 'Static Web site hosting' Property so in bucket > properties > at last you can see Static Web site hosting
+- Click on the edit > Enable static web site hosting > Hosting type 'Host a static website' > Index document - Here we need to mention by 
+  default which page should open when anyone enters your URL > then click on save changes.
+- Now again go down to static web site hosting, there you can see one URL is generated so copy that URL and try to access it.
+- Its working fine and as you we have not entered the our html file name even though it is working fine because we have mentioned that which 
+  page need to open when we access the static URL while configuring the Static Web site hosting. If use use that URL with /index.html it 
+  will be working same.
+- Now what if someone has entered the page which is not available in the bucket then it will give an error '404 Not Found' but we want to 
+  show out custom error page instead of default error page.
+- Upload one custom error page in the bucket
+- So to so go again into bucket properties > edit 'static web site hosting' > Error document - here enter custom error page and click on 
+  save changes.
+- Now if you access any incorrect page it will take you to the custom error page which we have configured.
+
+***
+## How to Redirect in S3 Static Website From one to another
+- Problem statement:
+   - Suppose for example if someone is requesting URL www.facebook.com then the user will be redirected to the facebook.com
+   - Now same you want to do with your static website then how to do that we will see in this topic.
+- Now to do that you need to create 2 buckets one with your_website_name and other with www.your_website_name, for example my website name 
+  is 'chirag-static-website' so i will create 2 buckets one with 'chirag-static-website' and other with 'www.chirag-static-website'
+- In bucket name 'chirag-static-website' upload your website file and host the as we have done in above topic.
+- In bucker name 'www.chirag-static-website' go to the property and in edit 'static web site hosting' in that enable static web site hosting then in hosting type select Redirect requests for an object > in host name need to provide host name from URL generated in 'chirag-static-website'. so our URL is 'http://chirag-static-website.s3-website.ap-south-1.amazonaws.com/' so we need to remove '/' from last and 'http://' from first and then only host name which is 'chirag-static-website.s3-website.ap-south-1.amazonaws.com' need to provide.
+- Then click on save changes.
+- Now try to access website with 'www.chirag-static-website.s3-website.ap-south-1.amazonaws.com' then it will redirect you to the 'chirag-static-website.s3-website.ap-south-1.amazonaws.com'
+
+***
+## How to Change Prefix in Static Website S3
+- Problem Statement:
+   - Now in bucket chirag-static-website create one folder name 'chirag' and in that folder upload one image say 1.png.
+   - Now try to access that image as your-static-URL/chirag/1.jpg and it is working fine.
+   - Now what if someone try to access as 'your-static-URL/chi/1.jpg' then it will not work.
+   - So we will see How to Change Prefix in Static Website S3 in this topic like from chi to chirag
+- Go into your bucket where you have crated the folder
+- Go to Properties > static web site hosting > edit > write redirection rules (URL of redirectional rules - 
+   https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to- page-redirect.html#redirect-requests-object-metadata)
+- There we found one code example to change the key which is as below :
+     [
+      {
+          "Condition": {
+              "KeyPrefixEquals": "chi/"
+          },
+          "Redirect": {
+              "ReplaceKeyPrefixWith": "chirag/"
+          }
+      }
+    ]
+- Here we only need to mention the prefix we need to redirect.
+- So by using this we can redirect so many things as per our requirements like Redirect after renaming a key prefix, Redirect requests for a 
+  deleted folder to a page, Redirect for an HTTP error, etc.

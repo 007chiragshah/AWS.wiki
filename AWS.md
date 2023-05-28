@@ -1615,5 +1615,11 @@ Important Note:  When we create the instance it will by default select the avail
 - Then click on Create role.
 
 ***
-##  What is CORS and How To Enable-IT in S3 
-- 
+## What is CORS and How To Enable-IT in S3 
+- Cors stands for Cross-origin resource sharing.
+- Suppose we have 2 static websites, and both are running in different buckets. Now we need some content from website 2.
+- In this case we can able to call the website-2 content from website-1 and for this we need to do Cors configuration.
+- We can do the Cors configuration by going into bucket > permissions > CORS
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html   - From this URL we can take the configuration from different examples.
+- We can do different case studies like we can block some websites access like we can do the configuration such as that when we get the request from this 
+  URL than do not pass any response etc.

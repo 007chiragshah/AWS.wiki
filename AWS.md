@@ -1469,3 +1469,147 @@ Important Note:  When we create the instance it will by default select the avail
 
 ***
 ## AWS S3 - Storage Classes - Standard - Infrequent - Glacier
+- S3 storage provides high availability and durability.
+- High availability means it will available any time anywhere we want and its ratio is 99.9999%.
+- High durability means our objects will never be removed or lost from S3 storage.
+
+ ![s3_storage_classes](https://github.com/007chiragshah/AWS/assets/131476637/3c5dcfda-110a-45d5-9b09-effc9f8df3dd)
+
+- There are 7 storage classes in S3, we will see the definition of each class:
+  1. S3 Standard: 
+                 - This class is selected by default. This class is used when we need to access the objects frequently means if we have updated some 
+                   objects we are accessing them 5 times in a day or 2-3 days. 
+                 - Its availability and durability ratio is 99.9%
+                 - The First-byte latency is millisecond. It does not have any minimum charges means there is not any terms that you have to keep at 
+                   leasest 100 kb or something.
+                 - There is not any charge for minimum storage like you have to keep the object at least for these much of days.
+                 - Available Availability zones are >= 3
+                 - There is not any retrieval charge.
+                 - In this storage charge will be high.
+  2. S3 Intelligent Tiering:
+                 - This storage is used when you don't know whether the user is going to access the objects frequently or not means sometimes they will 
+                   access some objects frequently and some objects they will not access frequently in such cases you can use this storage.
+                 - Its availability ratio is 99.9% and its durability ratio is 99%
+                 - The First-byte latency is millisecond. It does not have any minimum charges means there are not any terms that you have to keep at 
+                   leasest 100 kb or something.
+                 - There is not any charge for minimum storage like you have to keep the object at least for these much of days.
+                 - Available Availability zones are >= 3
+                 - There is not any retrieval charge.
+                 - In this storage charge will be as per customer usage of objects hence it is called intelligent tier.
+  3. S3 Standard-IA:
+                 - This storage means s3 standard infrequently access. So when you have knowledge that the user will go to use objects less frequently 
+                   then you can use this storage type.
+                 - Its availability ratio is 99.9% and its durability ratio is 99%
+                 - The First-byte latency is millisecond. It does have minimum charges of 128kb means even though you will upload the object of 1kb it 
+                   will charge for 128kb.
+                 - In this, you have to keep objects at least for 30 days means if you will keep objects for at least 1 day even though you will be 
+                   charged for 30 days.
+                 - Available Availability zones are >= 3
+                 - There is a per GB retrieval charge.
+                 - In this storage charge will be less compared to the first 2 classes.
+  4. S3 One Zone-IA:
+                 - This storage means s3 standard infrequently access. So when you have knowledge that the user will go to use objects less frequently 
+                   then you can use this storage type.
+                 - Its availability ratio is 99.5% and its durability ratio is 99%
+                 - The First-byte latency is millisecond. It does have minimum charges of 128kb means even though you will upload the object of 1kb it 
+                   will charge for 128kb.
+                 - In this, you have to keep objects at least for 30 days means if you will keep objects for at least 1 day even though you will be 
+                   charged for 30 days.
+                 - Available Availability zone is only one hence its availability ratio is less compared to other classes
+                 - There is a per GB retrieval charge.
+                 - In this storage charge will be less compared to the first 2 classes.
+                 - It is almost the same as S3 Standard -IA only difference is availability zone is only 1 hence availability ratio is a little bit less.
+  5. S3 Glacier Instant retrieval:
+                 - This is good option for storage as you will get more savings on this compared to the above classes.
+                 - Its availability ratio is 99.5% and its durability ratio is 99%
+                 - The First-byte latency is millisecond. It does have minimum charges of 128kb means even though you will upload the object of 1kb it 
+                   will charge for 128kb.
+                 - In this, you have to keep objects at least for 90 days means if you will keep objects for at least 1 day even though you will be 
+                   charged for 90 days.
+                 - Available Availability zones are >= 3.
+                 - There is a per GB retrieval charge.
+                 - In this storage charge will be less compared to the above classes.
+  6. S3 Glacier Flexible retrieval:
+                 - Flexible retrieval means when you want to retrieve any object it will take a minute to an hour to get retrieved means when you know 
+                   that you do not need this object instance it is okay if it will be retrieved within minutes or hours.
+                 - Its availability ratio is 99.99% and its durability ratio is 99.9%
+                 - The First-byte latency is minutes to hours. It does not have any minimum charges means there are not any terms that you have to keep 
+                   at leasest 100 kb or something.
+                 - In this, you have to keep objects at least for 90 days means if you will keep objects for at least 1 day even though you will be 
+                   charged for 90 days.
+                 - Available Availability zones are >= 3.
+                 - There is a per GB retrieval charge.
+                 - In this storage charge will be less compared to the above classes.
+  7. S3 Glacier Deep Archive:
+                 - Deep archive means when you want to retrieve any object it will take 5 hours to 10 hours to get retrieved means when you know 
+                   that you do not need this object instance it is okay if it will be retrieved within hours.
+                 - Its availability ratio is 99.99% and its durability ratio is 99.9%
+                 - The First-byte latency is hours. It does not have any minimum charges means there is not any terms that you have to keep at 
+                   leasest 100 kb or something.
+                 - In this, you have to keep objects at least for 90 days means if you will keep objects for at least 1 day even though you will be 
+                   charged for 90 days.
+                 - Available Availability zones are >= 3.
+                 - There is a per GB retrieval charge.
+                 - In this storage charge will be less compared to the above classes.
+
+***
+##  AWS S3 - Storage Classes - Configure Storage Class 
+- Take note that you cannot define the storage class at bucket-level creation, you can define storage classes while uploading the object.
+- Create one bucket.
+- add the objects which you want to upload and before the click on upload at last you can see the storage classes from that you can choose the storage 
+  class as per your object requirement.
+- Then click on the upload.
+- Once the image got uploaded in the bucket you can see the storage class of that object in the storage class field.
+
+***
+## Simplify Data Lifecycle Management with AWS S3
+- Problem Statement:
+   - Let's take one example of a movie, say we have uploaded a new release movie on our website. As currently it is a new movie so it will get accessed frequently but as time passes movie gets older and access get in frequent so now what to do?
+   - So we need that type of configuration, after some days we can change its storage class to IA then Glacier and after some days we can delete the movie.
+   - So to do so we need to configure the life cycle rule and this rule will be configured on the bucket level.
+   - Let's see how it will be done.
+
+- We need to follow the below steps to configure the life cycle rules:
+  1. Give the name of your life cycle rule.
+  2. Choose a rule scope:
+      - Here we got two options, 1. Limit the scope of this rule using one or more filters, and 2. Apply to all objects in the bucket.
+      - So when we select the first option we need to provide the prefix/folder name in the filter and once we provide this name this rule applied to 
+        those objects which are uploaded with these prefixes.
+      - When we select the second option the rules are applied to all the objects.
+      - In our case, we will select the second option.
+  3. Now we need to select the lifecycle rule action
+      - Let's take the understanding of that five rule action.
+      1. Move current versions of objects between storage classes:
+         - When we have versioning enabled then when uploading the objects with the same name has different versions, so if we want to run the rule on 
+           the current version of the object we will select this option.
+      2. Move noncurrent versions of objects between storage classes:
+         - If we want to move the objects which have older versions then we can select this rule.
+      3. Expire current versions of objects:
+         - When we want to delete the objects whose version is expired.
+      4. Permanently delete noncurrent versions of objects:
+         - When we want to delete the object which has not the current version.
+      5. Delete expired objects delete markers or incomplete multipart uploads:
+         - when we want to delete the delete markers of the expired version.
+  4. We can select multiple or all actions.
+  5. When we select the rule action we need to configure the rule by selecting the storage class and after how many days we want the object to move 
+     this object to the selected class. Take note that the storage classes dropdown are in order means at first you select the 3rd number storage class 
+     then in the next action you cannot able to select the rules from the first two.
+  6. Once we configure the rules we can review transition and expiration actions as seen in the below image
+    
+     ![life-cycle-rule](https://github.com/007chiragshah/AWS/assets/131476637/35a056b8-fb1e-4517-850a-d32caede2fac)
+  
+  7. Then click on the create rule and then you can able to see the rule in the bucket.
+
+***
+## Cost Efficiency and Performance with AWS Intelligent Tiering for S3
+- We have learned S3 intelligent tier storage will move our object in different storage classes based on the object access but it is not moving the 
+  object in the last 2 classes which have retrieval times of minutes and hours because might if the user wants the object the user does not have to wait 
+  for this much of time so it is moving the object within 3 classes only s3 standard, s3 standard IA and s3 one zone IA.
+- But now we want that if the object is not accessible for 90 days then it will be moved to Glacier frequently retrieval or if not accessed for 120 days 
+  then it will be moved to the Glacier deep archive.
+- To do that go into the bucket > properties > Intelligent-Tiering Archive configurations > Create configuration.
+- Now provide the name of the configuration
+- Choose the configuration scope 
+- Make status enable
+- In the Archive rule action you can choose as per your requirement and enter the days.
+- Then click on Create role.

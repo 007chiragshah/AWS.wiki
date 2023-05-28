@@ -1613,3 +1613,7 @@ Important Note:  When we create the instance it will by default select the avail
 - Make status enable
 - In the Archive rule action you can choose as per your requirement and enter the days.
 - Then click on Create role.
+
+***
+##  What is CORS and How To Enable-IT in S3 
+- 

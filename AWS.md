@@ -334,7 +334,7 @@ Important Note:  When we create the instance it will by default select the avail
 - You can see the instance details on the wallpaper and the IP also you can check in CMD with 'ipconfig' command.
 
 ### Connect instance from Linux
-- Download rimma application from Linux: sudo apt-get update; sudo apt-get install rimma
+- Download rimma application from Linux: sudo apt-get update; sudo apt-get install remmina
 - Open the app and configure the IP, username, and password.
 
 ***

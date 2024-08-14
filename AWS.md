@@ -27,9 +27,7 @@
   seen this in Kubernetes and docker swarm.
 - These are the benefits of cloud computing.
 
-
-***
-## Cloud computing service models
+### Cloud computing service models
 - There are mainly 3 types of services:
   1. IaaS  -- Infrastructure as a service
   2. PaaS  -- Platform as a service
@@ -59,6 +57,7 @@
    - Examples: Microsoft Azure, Heroku, Google App Engine, Oracle Cloud Platform, IBM Cloud Foundry, AWS Lambda, etc.
 
 ***
+
 ## Deployment model of cloud
 - Basically, there are 3 types of clouds:
   1. Public Cloud
@@ -76,6 +75,7 @@
 - It is the combination of Public and private clouds. So some companies have their own data center and also use the public cloud like AWS.
 
 ***
+
 ## AWS Pricing
 - AWS has 3 pricing fundamental models:
   1. Compute - This means how much CPU and RAM we are using.   +
@@ -147,7 +147,7 @@
      it is.
   5. Click on the launch instance and your instance will be created.
 
-### Access of instance 
+## Access of instance 
 
 1. From Windows 10 or above versions
 - Open CMD
@@ -181,7 +181,6 @@ Important Note:  When we create the instance it will by default select the avail
 - Now give the permission as 'sudo chmod 400 key_name'
 - Then run the command: sudo ssh -i key_name host_name@host_ip'
 
-***
 ## Sample Application on EC2 instance
 - Login to terminal of EC2 instance.
 - login as a root with 'sudo -i'
@@ -193,7 +192,6 @@ Important Note:  When we create the instance it will by default select the avail
 - Run 'echo "welcome boys" >> index.html' to create html file with content "welcome boys
 - Run 'curl localhost'  -- Now it will show "welcome boys" message
 
-***
 ## User Data on EC2 - Bootstrap Script
 - Launch the new instance.
 - Select OS, Compute power as earlier we selected.
@@ -212,7 +210,6 @@ Important Note:  When we create the instance it will by default select the avail
 - By default, this script will run with the root user.
 - We can use all the app like Jenkins, terraform, ansible, AWs to deploy the application.
 
-***
 ## AWS Security Group
 - This is a firewall that is before your instance, and by using this we can restrict which traffic comes and go.
   
@@ -229,7 +226,6 @@ Important Note:  When we create the instance it will by default select the avail
 - The best practice is to keep the security group for ssh and for our application ports to be different. So when the work of our instance is over so we 
   can remove the ssh security group so no one can attack or hack our instance.
 
-***
 ## Instance Type in EC2
 - while creating an instance we have to select the compute power by selecting the instance type.
 - So by clicking on 'compare instance type' we can see how many instance types are available.
@@ -245,7 +241,6 @@ Important Note:  When we create the instance it will by default select the avail
 - As shown in the image the name itself defines its type.
 - So based on our application type we can select the different types even if there are multiple versions in each. 
 
-***
 ## AWS Pricing | Reserve Instance | Spot Instance | Saving Plan | Dedicated Host
 
 ### On-Demand Instance
@@ -312,7 +307,6 @@ Important Note:  When we create the instance it will by default select the avail
   2. EC2 Instance Savings Plans, and 
   3. Amazon SageMaker Savings Plans.
 
-***
 ## Create Windows Instance In AWS
 - So to create the first EC2 instance follow the below steps:
   1. Create an account in AWS if you already have then login to AWS
@@ -337,7 +331,6 @@ Important Note:  When we create the instance it will by default select the avail
 - Download rimma application from Linux: sudo apt-get update; sudo apt-get install remmina
 - Open the app and configure the IP, username, and password.
 
-***
 ## Instance Metadata With UserData 
 - The metadata of the instance is like AMI ID, instance ID, and storage. So how to access these details inside the instance?
 - Launch one Linux instance and connect the instance.
@@ -353,7 +346,6 @@ Important Note:  When we create the instance it will by default select the avail
     ami-id=$(169.254.169.254/latest/meta-data/instance-id)
 - In this way, we can use these details with user data.
 
-***
 ##  Attach Elastic/Static IP to an EC2 Instance
 - When we stop/start the instance the public IP address gets changed so to avoid that we can assign Static IP to the instance.
 - So we can go into the elastic IP addresses > Allocate Elastic IP address
@@ -366,7 +358,6 @@ Important Note:  When we create the instance it will by default select the avail
 - First, we have to check if that IP is associated with any instance or not and if it is associated then first we have to disassociate it then we can 
   release that IP from the same path we have created it.
 
-***
 ## Elastic Block Storage (EBS)
 - The concept of EBS is similar to Storage Area Network (SAN), in this we have multiple storage devices shared with multiple devices over the network.
 - Like In Windows when we installed any OS it will be stored in the 'c' drive and in Linux it will be stored in the root '/'.  Now the question is can we 
@@ -459,7 +450,7 @@ Important Note:  When we create the instance it will by default select the avail
 - Cold HDD (sc1) and throughout Optimized HDD (st1) are non-bootable EBS volumes so we cannot use these types for our root volume.
 - We can get the reference of the EBS volumes from link - https://aws.amazon.com/ebs/
 
-### Snapshot Overview - AWS Snapshot - EBS Snapshot
+## Snapshot Overview - AWS Snapshot - EBS Snapshot
 - Snapshot is used to take a backup and it will take backup in point of time means if we have used the snapshot at 20:00 then we have the backup till 
   20:00 and the data after 20:00 will come it will not be backuped with snapshot and for that we need to take snapshot again.
 - One use case of this is we have one stable instance is running and now we want to do some experiment in that so if we didnot take any backup and while 
@@ -566,7 +557,7 @@ Important Note:  When we create the instance it will by default select the avail
   - Volumes that are created from unencrypted snapshots are automatically unencrypted, but you can choose to encrypt them using a specific key. If no 
     snapshot is selected, you can choose to encrypt the volume and specify your own key.
 
-### AWS AMI - Amazon Machine Image - Create your Own AMI
+## AWS AMI - Amazon Machine Image - Create your Own AMI
 - As of now we have created the Ubuntu AMI and Windows AMI but after that, we need to install the things which we want, suppose we want that when we 
   install the image we want nginx will be installed on that and our application should be working on that.
 - For that, we have to create our own AMI first we create an instance and then we will install the nginx and our application then from that instance we 
@@ -590,7 +581,6 @@ Important Note:  When we create the instance it will by default select the avail
 - We cannot delete the AMI directly, first go to AMI > Select the AMI > Action > Deregister AMI
 - Once it is done then go to the snap and delete the snap after that our AMI is deleted completely.
 
-***
 ## Elastic Load Balancer in AWS (ELB) - Classic Load Balancer(CLB)
 - Now we have one server and the server capacity is to handle 50 users but suddenly users increased to 1000 then the load increased on the server and the response got slow as the users increased load increased and at the one-moment server will hand or chock and will stop responding.
 - To prevent this thing to happen system is using a load balancer. 
@@ -836,7 +826,6 @@ Important Note:  When we create the instance it will by default select the avail
   fast that we cannot see it.
 - So we will create one shell script and will hit 10000 requests and then you can see that it is making requests on different servers.
 
-***
 ## AWS Launch Template - Auto Scaling Group ( ASG )
 - Take a note that instead of template we can launch the configuration under EC2 > Auto Scaling > Launch configuration.
 - It is same as the launch template but AWS is not recommended to use this and it recommend to use Launch Template.

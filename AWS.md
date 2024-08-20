@@ -1624,3 +1624,9 @@ Important Note:  When we create the instance it will by default select the avail
 - Now if we are an admin then we can generate a Pre-signed URL this way and share it if someone wants to check the logs etc but if you are a developer and want to share application access with the user then you need to create the SDK respective to the application language like for python app using python sdk or for java app use java sdk etc and then create the pre-signed URL and share it with the user.
 
 ## Securing your AWS S3 data: At Rest, Server side and Client side encryption.
+- When we are keeping bucket public even though we can access it with http or https, with https it will be encrypted while transition. So AWS suggested not using http api.
+- So now how we can encrypt the file in S3, so first thing we can do is upload the file into the Application server or to the machine, encrypt that file, and then upload it to the S3 bucket this is called client-side encryption, same way user need to decrypt the file.
+- Now second way is to do server-side encryption, in this when we upload the file on the S3 bucket it will upload with encryption and when we pulled the file we will get the file as it is.
+   - How to enable this?
+     - So we can enable it while creating the bucket.
+     - 

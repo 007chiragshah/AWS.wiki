@@ -1550,7 +1550,6 @@ Important Note:  When we create the instance it will by default select the avail
 - Then click on the upload.
 - Once the image got uploaded in the bucket you can see the storage class of that object in the storage class field.
 
-***
 ## Simplify Data Lifecycle Management with AWS S3
 - Problem Statement:
    - Let's take one example of a movie, say we have uploaded a new release movie on our website. As currently it is a new movie so it will get accessed frequently but as time passes movie gets older and access get in frequent so now what to do?
@@ -1589,7 +1588,6 @@ Important Note:  When we create the instance it will by default select the avail
   
   7. Then click on the create rule and then you can able to see the rule in the bucket.
 
-***
 ## Cost Efficiency and Performance with AWS Intelligent Tiering for S3
 - We have learned S3 intelligent tier storage will move our object in different storage classes based on the object access but it is not moving the 
   object in the last 2 classes which have retrieval times of minutes and hours because might if the user wants the object the user does not have to wait 
@@ -1603,12 +1601,26 @@ Important Note:  When we create the instance it will by default select the avail
 - In the Archive rule action you can choose as per your requirement and enter the days.
 - Then click on Create role.
 
-***
 ## What is CORS and How To Enable-IT in S3 
 - Cors stands for Cross-origin resource sharing.
 - Suppose we have 2 static websites, and both are running in different buckets. Now we need some content from website 2.
-- In this case we can able to call the website-2 content from website-1 and for this we need to do Cors configuration.
+- In this case, we can call the website-2 content from website-1 and for this, we need to do Cors configuration.
 - We can do the Cors configuration by going into bucket > permissions > CORS
 - https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html   - From this URL we can take the configuration from different examples.
-- We can do different case studies like we can block some websites access like we can do the configuration such as that when we get the request from this 
-  URL than do not pass any response etc.
+- We can do different case studies like blocking some website's access can do the configuration such that when we get the request from this 
+  URL then do not pass any response etc.
+
+## What is the prerequisite URL in S3?
+- Suppose you have an s3 object that you want to share with the users and there is a possibility that those users are not AWS users so how do you share an object?
+- You cannot public that object because if you do so then anyone can download it or use it So what you can do is you can generate the URL for that object which will be valid for a few times like an hour, 5 hours, 12 hours,  etc. and after that time no one can able to access that URL that will be called prerequisite URL.
+### How to create this URL?
+- Go into the bucket.
+- Go into the object for which you want to generate the prerequisite URL.
+- Click on the Object Action and select the option "Share with a pre-signed URL"
+- Here you will get an option to select a time until the URL is accessible.
+- Select Minutes or Hours as per the requirement enter the time and then click on the Create pre-signed URL.
+- Copy the URL and share it with the people you want.
+- Here I have selected the time as 1 minute so check after 1 minute if the URL is accessible or not?, once the time is completed you will get an error.
+- Now if we are an admin then we can generate a Pre-signed URL this way and share it if someone wants to check the logs etc but if you are a developer and want to share application access with the user then you need to create the SDK respective to the application language like for python app using python sdk or for java app use java sdk etc and then create the pre-signed URL and share it with the user.
+
+## Securing your AWS S3 data: At Rest, Server side and Client side encryption.

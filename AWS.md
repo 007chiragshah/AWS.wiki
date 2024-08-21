@@ -1629,4 +1629,12 @@ Important Note:  When we create the instance it will by default select the avail
 - Now second way is to do server-side encryption, in this when we upload the file on the S3 bucket it will upload with encryption and when we pulled the file we will get the file as it is.
    - How to enable this?
      - So we can enable it while creating the bucket.
-     - 
+     - Also enable the versioning too.
+     - Then you will see an option for Default encryption which has 2 options:
+        1. Server Side Encryption with Amazon S3 Managed Key(SSE-S3):
+            - Here we have to do nothing as it will be encrypted and will be managed by AWS.
+        2. Server-side encryption with AWS Key Management Service keys:
+            - With this option, we need to choose the key that we have created with the AWS Key Management service, but here we have one issue if we 
+              use this option so that while uploading or pulling the object it will hit the API to KMS and then KMS will provide the key so it will be 
+              issued when we need to upload files in thousands or lacs because there will be some limitation
+        3. Duel
